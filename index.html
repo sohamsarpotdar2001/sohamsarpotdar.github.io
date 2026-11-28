@@ -21,7 +21,7 @@
       --bg-sub: #090e13;
       --topbar-bg: rgba(6, 10, 14, 0.84);
       --hud-bg: rgba(10, 16, 23, 0.78);
-      --grid-line: rgba(30, 45, 61, 0.22);
+      --grid-line: rgba(0, 229, 255, 0.08);
       --border: #1d2c3b;
       --border-bright: #2c465f;
       --text: #e6eef5;
@@ -481,7 +481,8 @@
     }
     .deck-media {
       position: relative;
-      height: 290px;
+      width: 100%;
+      aspect-ratio: 16 / 9;
       background: #05080b;
       overflow: hidden;
     }
@@ -567,11 +568,14 @@
 
     .bento-media {
       position: relative;
-      height: 230px;
+      width: 100%;
+      aspect-ratio: 16 / 9;
       background: #060a0e;
       border-bottom: 1px solid var(--border);
+      overflow: hidden;
     }
-    .bento-media img, .bento-media video {
+    .bento-media img,
+    .bento-media video {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -703,7 +707,7 @@
     /* About & Contact Terminal */
     .about-card {
       display: grid;
-      grid-template-columns: 240px 1fr;
+      grid-template-columns: 1fr 240px;
       gap: 28px;
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -712,11 +716,12 @@
       align-items: center;
     }
     .avatar-frame {
+      grid-column: 2;
       position: relative;
       border-radius: 8px;
       overflow: hidden;
       border: 1px solid var(--border-bright);
-      aspect-ratio: 1 / 1.1;
+      aspect-ratio: 1 / 1;
       background: var(--bg-sub);
     }
     .avatar-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -829,7 +834,7 @@
     @media (max-width: 680px) {
       nav a:not(.btn-cyber) { display: none; }
       .bento-grid, .about-card { grid-template-columns: 1fr; }
-      .avatar-frame { max-width: 200px; }
+      .avatar-frame { grid-column: auto; max-width: 200px; }
       .hud-controls { left: 16px; right: auto; }
     }
   </style>
@@ -841,13 +846,13 @@
     <div class="wrap topbar-inner">
       <a class="callsign" href="#">
         <span class="beacon"></span>
-        <span>SOHAM.SARPOTDAR // ROBOTICS</span>
+        <span>SOHAM.SARPOTDAR</span>
       </a>
       <nav aria-label="Primary">
-        <a href="#featured"><span>01.</span> SYSTEMS</a>
-        <a href="#projects"><span>02.</span> ARCHIVE</a>
-        <a href="#experience"><span>03.</span> LOGS</a>
-        <a href="#skills"><span>04.</span> STACK</a>
+        <a href="#featured"><span>PROJECTS</a>
+        <a href="#projects"><span>ARCHIVE</a>
+        <a href="#experience"><span>LOGS</a>
+        <a href="#skills"><span>STACK</a>
 
         <!-- Compact Light / Dark Mode Slider -->
         <label class="theme-switch" title="Toggle Light / Dark Mode" aria-label="Toggle Light or Dark Mode">
@@ -872,7 +877,7 @@
 
       <!-- Top-Right Floating Control Law Switcher -->
       <div class="hud-controls">
-        <span class="label">PX4_SWARM_3D //</span>
+        <span class="label">Algorithm: </span>
         <div class="mode-switch" role="group" aria-label="Swarm control law">
           <button class="mode-btn active" type="button" data-swarm-mode="consensus">CONSENSUS</button>
           <button class="mode-btn" type="button" data-swarm-mode="formation">TRIANGLE</button>
@@ -883,18 +888,18 @@
       <!-- Left Hero Content Overlay -->
       <div class="wrap hero-overlay">
         <div class="hero-copy">
-          <div class="terminal-tag">
+          <!--<div class="terminal-tag">
             <span>●</span> VNIT ’25 · AUTONOMOUS &amp; MULTI-UAV SYSTEMS
-          </div>
+          </div>-->
           <h1>
             Engineering machines that <span class="accent-text">sense, plan &amp; coordinate.</span>
           </h1>
-          <p class="hero-lead">
+          <!--<p class="hero-lead">
             Robotics engineer bridging physical hardware fabrication, closed-loop feedback control, and decentralized ROS 2 / PX4 multi-UAV swarm autonomy.
-          </p>
-          <div class="hero-ctas">
-            <a class="btn-primary" href="#projects">EXPLORE SYSTEMS ↓</a>
-            <a class="btn-ghost" href="https://github.com/sohamsarpotdar2001" target="_blank" rel="noreferrer">GITHUB // SOHAMSARPOTDAR2001 ↗</a>
+          </p>-->
+          <div class="hero-ctas" style="margin-top: 26px;">
+            <a class="btn-primary" href="#projects">EXPLORE PROJECTS ↓</a>
+            <a class="btn-ghost" href="https://github.com/sohamsarpotdar2001" target="_blank" rel="noreferrer">GITHUB ↗</a>
           </div>
         </div>
       </div>
@@ -917,40 +922,39 @@
       <section id="featured">
         <div class="sec-head">
           <div>
-            <div class="sec-kicker">// 01. ACTIVE DEPLOYMENTS</div>
-            <h2 class="sec-title">Featured Robotics Systems</h2>
+            <div class="sec-kicker">// ACTIVE DEPLOYMENTS</div>
+            <h2 class="sec-title">Featured Projects</h2>
           </div>
-          <span class="mono" style="font-size:0.78rem; color:var(--muted);">SELECT MODULE TO INSPECT FEED</span>
         </div>
 
         <div class="deck">
           <div class="deck-tabs" role="tablist">
             <button class="deck-tab active" type="button" role="tab" aria-selected="true"
               data-img="assets/drone-swarm2.gif"
-              data-hud="SWARM_CTRL // ROS 2 + PX4"
+              data-hud="SWARM_CTRL: ROS 2 + PX4"
               data-desc="Decentralized multi-UAV coordination and distributed SLAM in ROS 2 and Gazebo for autonomous exploration without a central ground station."
               data-modal="swarm">
-              <span class="tab-id">SYS_01 // AERIAL SWARM</span>
+              <span class="tab-id">AERIAL SWARM</span>
               <strong>Drone Swarm Simulation</strong>
               <small>ROS 2 · PX4 · Gazebo · C++</small>
             </button>
 
             <button class="deck-tab" type="button" role="tab" aria-selected="false"
               data-img="assets/hexapod.gif"
-              data-hud="GAIT_ENGINE // 18-DOF IK"
+              data-hud="GAIT_CONTROL: 18-DOF IK"
               data-desc="Custom 3D-printed 6-legged platform executing analytical inverse-kinematics tripod and wave gaits with 10 cm vertical step clearance."
               data-modal="hexapod">
-              <span class="tab-id">SYS_02 // LEGGED</span>
+              <span class="tab-id">LEGGED ROBOT</span>
               <strong>Hexapod Robot</strong>
-              <small>Kinematics · SolidWorks</small>
+              <small>Kinematics · Hardware</small>
             </button>
 
             <button class="deck-tab" type="button" role="tab" aria-selected="false"
               data-img="assets/turtlebot.gif"
-              data-hud="AIR_GROUND // TOPOLOGICAL NAV"
+              data-hud="NAVIGATION: ROS 2 + LIDAR"
               data-desc="Heterogeneous air-ground autonomy where an overhead quadcopter extracts a topological map and streams collision-free waypoints to a TurtleBot."
               data-modal="aerial">
-              <span class="tab-id">SYS_03 // MULTI-ROBOT</span>
+              <span class="tab-id">GROUND ROBOT</span>
               <strong>Aerial-Guided TurtleBot</strong>
               <small>Perception · Path Planning</small>
             </button>
@@ -958,7 +962,7 @@
 
           <div class="deck-viewport">
             <div class="deck-media">
-              <span class="deck-hud-tag" id="deckHudTag">SWARM_CTRL // ROS 2 + PX4</span>
+              <span class="deck-hud-tag" id="deckHudTag">SWARM_CTRL: ROS 2 + PX4</span>
               <img id="deckImg" src="assets/drone-swarm2.gif" alt="Featured robotics project feed">
             </div>
             <div class="deck-info">
@@ -973,11 +977,11 @@
       <section id="projects">
         <div class="sec-head">
           <div>
-            <div class="sec-kicker">// 02. ENGINEERING ARCHIVE</div>
+            <div class="sec-kicker">// ENGINEERING ARCHIVE</div>
             <h2 class="sec-title">Projects Catalogue</h2>
           </div>
           <div class="filter-group" role="group" aria-label="Filter projects">
-            <button class="f-btn active" type="button" data-filter="all">ALL [04]</button>
+            <button class="f-btn active" type="button" data-filter="all">ALL</button>
             <button class="f-btn" type="button" data-filter="ros">ROS 2 &amp; AUTONOMY</button>
             <button class="f-btn" type="button" data-filter="hardware">HARDWARE &amp; CONTROL</button>
           </div>
@@ -1070,7 +1074,7 @@
       <section id="experience">
         <div class="sec-head">
           <div>
-            <div class="sec-kicker">// 03. EXECUTION LOGS</div>
+            <div class="sec-kicker">// EXECUTION LOGS</div>
             <h2 class="sec-title">Experience</h2>
           </div>
         </div>
@@ -1109,7 +1113,7 @@
       <section id="skills">
         <div class="sec-head">
           <div>
-            <div class="sec-kicker">// 04. SYSTEM CAPABILITIES</div>
+            <div class="sec-kicker">// SYSTEM CAPABILITIES</div>
             <h2 class="sec-title">Technical Stack &amp; Education</h2>
           </div>
         </div>
@@ -1166,19 +1170,19 @@
 
       <!-- About Operator -->
       <section id="about" style="padding-top: 0;">
-        <div class="about-card">
-          <div class="avatar-frame">
-            <img src="assets/soham.jpg" alt="Portrait of Soham Sarpotdar">
-          </div>
-          <div>
-            <div class="sec-kicker">// OPERATOR PROFILE</div>
-            <h2 style="margin:4px 0 12px; font-size:1.6rem;">Soham Sarpotdar · VNIT ’25</h2>
-            <p style="margin:0; color:var(--muted); font-size:1.02rem;">
-              Mechanical engineering graduate focused on autonomous robotics, multi-UAV swarm control, and mechatronic systems. My work spans the full engineering stack—from SolidWorks CAD and custom microcontroller integration to ROS 2 / PX4 multi-agent coordination and closed-loop hardware testing.
-            </p>
-          </div>
+      <div class="about-card">
+        <div>
+          <div class="sec-kicker">// OPERATOR PROFILE</div>
+          <h2 style="margin:4px 0 12px; font-size:1.6rem;">Soham Sarpotdar · VNIT ’25</h2>
+          <p style="margin:0; color:var(--muted); font-size:1.02rem;">
+            Mechanical engineering graduate focused on autonomous robotics, multi-UAV swarm control, and mechatronic systems. My work spans the full engineering stack—from SolidWorks CAD and custom microcontroller integration to ROS 2 / PX4 multi-agent coordination and closed-loop hardware testing.
+          </p>
         </div>
-      </section>
+        <div class="avatar-frame">
+          <img src="assets/soham.jpg" alt="Portrait of Soham Sarpotdar">
+        </div>
+      </div>
+    </section>
 
       <!-- Terminal Contact Box -->
       <section id="contact" style="padding-top: 0;">
@@ -1195,7 +1199,7 @@
             </div>
             <div class="term-actions">
               <a class="btn-primary" href="mailto:sarpotdarsoham@gmail.com">EMAIL ME ↗</a>
-              <button class="btn-ghost" type="button" id="copyEmail" data-email="sarpotdarsoham@gmail.com">COPY ADDRESS</button>
+              <!--<button class="btn-ghost" type="button" id="copyEmail" data-email="sarpotdarsoham@gmail.com">COPY ADDRESS</button>-->
               <a class="btn-ghost" href="https://www.linkedin.com/in/soham-sarpotdar" target="_blank" rel="noreferrer">LINKEDIN ↗</a>
               <a class="btn-ghost" href="https://github.com/sohamsarpotdar2001" target="_blank" rel="noreferrer">GITHUB ↗</a>
             </div>
@@ -1260,7 +1264,7 @@
       if (!window.THREE) return;
 
       const scene = new THREE.Scene();
-      scene.fog = new THREE.FogExp2(0x060a0e, 0.022);
+      scene.fog = new THREE.FogExp2(0x060a0e, 0.015);
 
       const camera = new THREE.PerspectiveCamera(
         46,
@@ -1293,16 +1297,35 @@
       dirLight.position.set(10, 20, 10);
       scene.add(dirLight);
 
-      let gridHelper = new THREE.GridHelper(48, 32, 0x1f3a52, 0x11202e);
+      let gridHelper = new THREE.GridHelper(56, 36, 0x2f6b8a, 0x182e40);
       scene.add(gridHelper);
 
-      // Sync 3D Fog & Grid Colors with Light/Dark Mode
+      // Subtle ground surface plane for depth contrast
+      const groundMat = new THREE.MeshBasicMaterial({
+        color: 0x091118,
+        transparent: true,
+        opacity: 0.72
+      });
+
+      const groundMesh = new THREE.Mesh(new THREE.PlaneGeometry(56, 56), groundMat);
+      groundMesh.rotation.x = -Math.PI / 2;
+      groundMesh.position.y = -0.01;
+      scene.add(groundMesh);
+
+      // Sync 3D Fog, Ground Plane & Grid Contrast with Light/Dark Mode
       updateSwarmTheme = function (isLight) {
         scene.fog.color.setHex(isLight ? 0xedf3f7 : 0x060a0e);
+        scene.fog.density = isLight ? 0.02 : 0.011;
+
+        groundMat.color.setHex(isLight ? 0xe4eef4 : 0x081018);
+        groundMat.opacity = isLight ? 0.55 : 0.85;
+
         scene.remove(gridHelper);
         gridHelper = isLight
-          ? new THREE.GridHelper(48, 32, 0x9ab5c4, 0xc9dae3)
-          : new THREE.GridHelper(48, 32, 0x1f3a52, 0x11202e);
+          ? new THREE.GridHelper(56, 36, 0x8eaab8, 0xc3d6e0)
+          : new THREE.GridHelper(56, 36, 0x00b8d4, 0x264b66); // Bright cyan center axes + high-contrast slate-blue cells
+        gridHelper.material.transparent = true;
+        gridHelper.material.opacity = isLight ? 0.85 : 1.0;
         scene.add(gridHelper);
       };
       updateSwarmTheme(document.documentElement.getAttribute("data-theme") === "light");
@@ -1340,63 +1363,249 @@
       function createQuadrotorMesh(accentHex) {
         const group = new THREE.Group();
 
-        const body = new THREE.Mesh(
-          new THREE.BoxGeometry(0.55, 0.16, 0.55),
-          new THREE.MeshStandardMaterial({ color: 0x182430, metalness: 0.6, roughness: 0.3 })
-        );
-        group.add(body);
-
-        const nose = new THREE.Mesh(
-          new THREE.BoxGeometry(0.22, 0.08, 0.08),
-          new THREE.MeshBasicMaterial({ color: 0xff9d00 })
-        );
-        nose.position.set(0, 0.02, 0.29);
-        group.add(nose);
-
-        const armMat = new THREE.MeshStandardMaterial({ color: 0x3b536b, metalness: 0.5 });
-        const rotorMat = new THREE.MeshBasicMaterial({
+        // Brighter slate-carbon & brushed aluminum materials visible on dark backgrounds
+        const carbonMat = new THREE.MeshStandardMaterial({
+          color: 0x3a4b5c,
+          emissive: 0x0b1520,
+          metalness: 0.3,
+          roughness: 0.45
+        });
+        const darkAlloyMat = new THREE.MeshStandardMaterial({
+          color: 0x647b91,
+          emissive: 0x101c28,
+          metalness: 0.4,
+          roughness: 0.35
+        });
+        const motorBellMat = new THREE.MeshStandardMaterial({
+          color: 0x8fa4b8,
+          metalness: 0.5,
+          roughness: 0.25
+        });
+        const accentMat = new THREE.MeshStandardMaterial({
           color: accentHex,
-          transparent: true,
-          opacity: 0.48,
-          side: THREE.DoubleSide
+          emissive: accentHex,
+          emissiveIntensity: 0.75,
+          roughness: 0.25
+        });
+        const glassMat = new THREE.MeshStandardMaterial({
+          color: 0x12263a,
+          emissive: 0x004466,
+          metalness: 0.6,
+          roughness: 0.15
         });
 
+        // 1. Double-Deck Center Chassis Plates + Standoffs
+        const lowerPlate = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.03, 0.62), carbonMat);
+        lowerPlate.position.y = -0.03;
+        group.add(lowerPlate);
+
+        const upperPlate = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.025, 0.56), carbonMat);
+        upperPlate.position.y = 0.05;
+        group.add(upperPlate);
+
+        const fcCore = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.055, 0.38), darkAlloyMat);
+        fcCore.position.y = 0.01;
+        group.add(fcCore);
+
+        [
+          [-0.17, -0.23],
+          [0.17, -0.23],
+          [-0.17, 0.23],
+          [0.17, 0.23]
+        ].forEach(([sx, sz]) => {
+          const standoff = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.016, 0.016, 0.08, 8),
+            accentMat
+          );
+          standoff.position.set(sx, 0.01, sz);
+          group.add(standoff);
+        });
+
+        // 2. Top LiPo Battery Pack + GPS Mast Puck
+        const battery = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.11, 0.36), darkAlloyMat);
+        battery.position.set(0, 0.115, -0.04);
+        group.add(battery);
+
+        const batteryStrap = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.118, 0.065), accentMat);
+        batteryStrap.position.set(0, 0.115, -0.04);
+        group.add(batteryStrap);
+
+        const gpsMast = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.013, 0.013, 0.12, 8),
+          darkAlloyMat
+        );
+        gpsMast.position.set(0, 0.22, -0.14);
+        group.add(gpsMast);
+
+        const gpsPuck = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.068, 0.075, 0.026, 16),
+          carbonMat
+        );
+        gpsPuck.position.set(0, 0.28, -0.14);
+        group.add(gpsPuck);
+
+        // 3. Forward Camera Gimbal & Optical Lens
+        const gimbalMount = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.09, 0.12), darkAlloyMat);
+        gimbalMount.position.set(0, -0.05, 0.28);
+        group.add(gimbalMount);
+
+        const lensBarrel = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.045, 0.05, 0.07, 16),
+          motorBellMat
+        );
+        lensBarrel.rotation.x = Math.PI / 2;
+        lensBarrel.position.set(0, -0.05, 0.35);
+        group.add(lensBarrel);
+
+        const lensGlass = new THREE.Mesh(new THREE.CircleGeometry(0.038, 16), glassMat);
+        lensGlass.position.set(0, -0.05, 0.386);
+        group.add(lensGlass);
+
+        // High-visibility Navigation Beacons
+        const noseLed = new THREE.Mesh(
+          new THREE.BoxGeometry(0.22, 0.026, 0.03),
+          new THREE.MeshBasicMaterial({ color: 0xffaa00 })
+        );
+        noseLed.position.set(0, 0.05, 0.285);
+        group.add(noseLed);
+
+        const tailLed = new THREE.Mesh(
+          new THREE.BoxGeometry(0.18, 0.026, 0.03),
+          new THREE.MeshBasicMaterial({ color: 0xff3b30 })
+        );
+        tailLed.position.set(0, 0.05, -0.285);
+        group.add(tailLed);
+
+        // 4. Skid Landing Gear
+        [-0.2, 0.2].forEach((sideX) => {
+          [-0.16, 0.16].forEach((legZ) => {
+            const strut = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.013, 0.013, 0.2, 8),
+              darkAlloyMat
+            );
+            strut.position.set(sideX * 1.15, -0.12, legZ);
+            strut.rotation.z = sideX > 0 ? -0.22 : 0.22;
+            group.add(strut);
+          });
+
+          const skid = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.015, 0.015, 0.56, 10),
+            motorBellMat
+          );
+          skid.rotation.x = Math.PI / 2;
+          skid.position.set(sideX * 1.25, -0.21, 0);
+          group.add(skid);
+        });
+
+        // 5. Tubular Arms, Motors, Motor-Pod LEDs & Spinning Propellers
         const armAngles = [Math.PI / 4, -Math.PI / 4, (3 * Math.PI) / 4, (-3 * Math.PI) / 4];
+        const armLength = 0.68;
         const rotors = [];
 
-        armAngles.forEach((ang) => {
-          const arm = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.05, 0.07), armMat);
-          arm.rotation.y = ang;
-          arm.position.set(Math.cos(ang) * 0.32, 0.02, Math.sin(ang) * 0.32);
-          group.add(arm);
-
-          const rotor = new THREE.Mesh(new THREE.RingGeometry(0.08, 0.32, 20), rotorMat);
-          rotor.rotation.x = -Math.PI / 2;
-          rotor.position.set(Math.cos(ang) * 0.64, 0.08, Math.sin(ang) * 0.64);
-          group.add(rotor);
-          rotors.push(rotor);
+        const blurDiscMat = new THREE.MeshBasicMaterial({
+          color: accentHex,
+          transparent: true,
+          opacity: 0.28,
+          side: THREE.DoubleSide,
+          depthWrite: false
+        });
+        const blurRingMat = new THREE.MeshBasicMaterial({
+          color: accentHex,
+          transparent: true,
+          opacity: 0.85,
+          side: THREE.DoubleSide
+        });
+        const bladeMat = new THREE.MeshStandardMaterial({
+          color: 0xd0e2f2,
+          metalness: 0.25,
+          roughness: 0.35
         });
 
+        armAngles.forEach((ang, idx) => {
+          const mx = Math.cos(ang) * armLength;
+          const mz = Math.sin(ang) * armLength;
+
+          const arm = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.024, 0.032, armLength, 10),
+            darkAlloyMat
+          );
+          arm.rotation.z = Math.PI / 2;
+          arm.rotation.y = -ang;
+          arm.position.set(mx * 0.5, 0.01, mz * 0.5);
+          group.add(arm);
+
+          const motorMount = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.07, 0.062, 0.035, 16),
+            carbonMat
+          );
+          motorMount.position.set(mx, 0.02, mz);
+          group.add(motorMount);
+
+          // Glowing orientation LED ring under each motor
+          const podLed = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.072, 0.072, 0.014, 16),
+            new THREE.MeshBasicMaterial({ color: mz > 0 ? 0xffaa00 : accentHex })
+          );
+          podLed.position.set(mx, 0.004, mz);
+          group.add(podLed);
+
+          const motorBell = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.06, 0.06, 0.055, 16),
+            motorBellMat
+          );
+          motorBell.position.set(mx, 0.06, mz);
+          group.add(motorBell);
+
+          const rotorPivot = new THREE.Group();
+          rotorPivot.position.set(mx, 0.095, mz);
+
+          const spinner = new THREE.Mesh(
+            new THREE.ConeGeometry(0.028, 0.048, 12),
+            accentMat
+          );
+          spinner.position.y = 0.015;
+          rotorPivot.add(spinner);
+
+          const blade = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.008, 0.048), bladeMat);
+          blade.rotation.x = idx % 2 === 0 ? 0.18 : -0.18;
+          rotorPivot.add(blade);
+
+          const blurDisc = new THREE.Mesh(new THREE.CircleGeometry(0.3, 24), blurDiscMat);
+          blurDisc.rotation.x = -Math.PI / 2;
+          rotorPivot.add(blurDisc);
+
+          const tipRing = new THREE.Mesh(new THREE.RingGeometry(0.285, 0.31, 28), blurRingMat);
+          tipRing.rotation.x = -Math.PI / 2;
+          rotorPivot.add(tipRing);
+
+          rotorPivot.userData.spinDir = idx % 2 === 0 ? 1 : -1;
+          group.add(rotorPivot);
+          rotors.push(rotorPivot);
+        });
+
+        // 6. Safety Separation Halo
         const halo = new THREE.Mesh(
-          new THREE.RingGeometry(1.15, 1.2, 32),
+          new THREE.RingGeometry(1.18, 1.23, 36),
           new THREE.MeshBasicMaterial({
             color: accentHex,
             transparent: true,
-            opacity: 0.28,
+            opacity: 0.38,
             side: THREE.DoubleSide
           })
         );
         halo.rotation.x = -Math.PI / 2;
+        halo.position.y = -0.05;
         group.add(halo);
 
         group.userData.rotors = rotors;
         return group;
       }
 
+      // High-contrast drone colors visible in both Dark and Light modes
       const droneConfigs = [
-        { id: "uav_0", color: 0x0099bb, pos: new THREE.Vector3(-2.0, 2.8, -3.5), altOffset: 0.2 },
-        { id: "uav_1", color: 0x00b4d8, pos: new THREE.Vector3(4.5, 3.4, -2.5),  altOffset: 0.7 },
-        { id: "uav_2", color: 0x00b85c, pos: new THREE.Vector3(1.5, 2.3, 4.0),   altOffset: -0.3 }
+        { id: "uav_0", color: 0x00e5ff, pos: new THREE.Vector3(-2.0, 2.8, -3.5), altOffset: 0.2 },
+        { id: "uav_1", color: 0x38bdf8, pos: new THREE.Vector3(4.5, 3.4, -2.5),  altOffset: 0.7 },
+        { id: "uav_2", color: 0x00e676, pos: new THREE.Vector3(1.5, 2.3, 4.0),   altOffset: -0.3 }
       ];
 
       const MAX_TRAIL = 42;
@@ -1623,7 +1832,9 @@
           u.mesh.position.copy(u.pos);
           u.mesh.rotation.z = -u.vel.x * 2.2;
           u.mesh.rotation.x = u.vel.z * 2.2;
-          u.mesh.userData.rotors.forEach((r) => { r.rotation.y += 0.45; });
+          u.mesh.userData.rotors.forEach((r) => {
+            r.rotation.y += 0.55 * (r.userData.spinDir || 1);
+          });
 
           const dropArr = u.dropLine.geometry.attributes.position.array;
           dropArr[0] = u.pos.x; dropArr[1] = 0; dropArr[2] = u.pos.z;
@@ -1747,7 +1958,7 @@
     };
 
     const modal = document.getElementById("archModal");
-    document.querySelectorAll("[data-modal]").forEach((btn) => {
+    document.querySelectorAll("#deckSpecBtn, .bento-card [data-modal]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const d = specs[btn.dataset.modal];
         if (!d) return;
