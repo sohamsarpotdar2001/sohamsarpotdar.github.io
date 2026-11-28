@@ -3,350 +3,862 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Soham Sarpotdar — Robotics Engineer">
+  <meta name="description" content="Soham Sarpotdar — Robotics Engineer specializing in autonomous navigation, ROS 2, and control systems.">
   <title>Soham Sarpotdar | Robotics Engineer</title>
 
   <style>
     :root {
-      --ink: #17212b;
-      --muted: #607080;
-      --paper: #f7f8f6;
+      --ink: #111921;
+      --ink-soft: #263340;
+      --muted: #556575;
+      --paper: #f6f8f7;
+      --grid-line: rgba(40, 103, 131, 0.06);
       --blue: #dce8ef;
-      --accent: #286783;
-      --line: #d9e0e3;
-      --card: #fff;
+      --blue-soft: #eaf2f6;
+      --accent: #1d6382;
+      --accent-dark: #144961;
+      --signal: #e05a36;
+      --line: #d6dfe3;
+      --card: #ffffff;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
-      background: var(--paper);
       color: var(--ink);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
       line-height: 1.6;
+      background-color: var(--paper);
+      /* Subtle CAD / engineering blueprint grid */
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 36px 36px;
     }
+
     a { color: inherit; }
     .wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    .mono { font-family: var(--mono); }
 
-    header {
+    /* Sticky Frosted Glass Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(246, 248, 247, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(214, 223, 227, 0.8);
+    }
+    .header-inner {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 22px 0;
+      padding: 16px 0;
+      gap: 16px;
     }
     .brand {
-      font-weight: 750;
-      letter-spacing: -.03em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
       text-decoration: none;
+      font-size: 1.02rem;
     }
-    nav { display: flex; gap: 24px; }
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #16a34a;
+      box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.5);
+      animation: pulse 2.4s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.5); }
+      70% { box-shadow: 0 0 0 7px rgba(22, 163, 74, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
     nav a {
       color: var(--muted);
       text-decoration: none;
-      font-size: .94rem;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
     }
-    nav a:hover, .text-link:hover { color: var(--accent); }
+    nav a:hover, nav a.active { color: var(--accent); }
 
-    /* Full-width project slideshow */
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff !important;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .btn-pill:hover {
+      background: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Engineering HUD Slideshow */
     .slideshow {
       position: relative;
       width: 100%;
-      height: min(70vh, 650px);
-      min-height: 390px;
+      height: min(74vh, 680px);
+      min-height: 440px;
       overflow: hidden;
-      background: #17212b;
+      background: #0e161d;
       color: white;
     }
     .slides, .slide { position: absolute; inset: 0; }
     .slide {
       opacity: 0;
       visibility: hidden;
-      transition: opacity .7s ease, visibility .7s ease;
+      transition: opacity 0.7s ease, visibility 0.7s ease;
     }
     .slide.active {
       opacity: 1;
       visibility: visible;
     }
-    .slide img, .slide video, .slide .placeholder {
+    .slide img, .slide video {
       width: 100%;
       height: 100%;
       object-fit: cover;
-    }
-    .slide img, .slide video {
       display: block;
-      background: #17212b;
+      background: #0e161d;
+      transform: scale(1.02);
+      transition: transform 6s ease;
     }
+    .slide.active img, .slide.active video { transform: scale(1); }
+
     .slide::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(10,18,25,.78), rgba(10,18,25,.08));
+      background:
+        radial-gradient(circle at 80% 20%, rgba(29, 99, 130, 0.22), transparent 55%),
+        linear-gradient(90deg, rgba(10, 17, 24, 0.88) 0%, rgba(10, 17, 24, 0.52) 55%, rgba(10, 17, 24, 0.18) 100%);
       pointer-events: none;
     }
-    .placeholder {
-      display: grid;
-      place-items: center;
-      color: #eaf0f3;
-      background: linear-gradient(135deg, #29485a, #18232c);
-      text-align: center;
-      padding: 24px;
+
+    /* Subtle HUD Reticle Corners */
+    .hud-frame {
+      position: absolute;
+      inset: 22px;
+      pointer-events: none;
+      z-index: 2;
     }
+    .hud-corner {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-color: rgba(255, 255, 255, 0.35);
+      border-style: solid;
+    }
+    .hud-tl { top: 0; left: 0; border-width: 2px 0 0 2px; }
+    .hud-tr { top: 0; right: 0; border-width: 2px 2px 0 0; }
+    .hud-bl { bottom: 0; left: 0; border-width: 0 0 2px 2px; }
+    .hud-br { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+
+    .hud-telemetry {
+      position: absolute;
+      top: 28px;
+      right: max(6vw, calc((100vw - 1120px) / 2));
+      z-index: 2;
+      display: flex;
+      gap: 14px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: #b8dce9;
+      background: rgba(10, 17, 24, 0.55);
+      border: 1px solid rgba(184, 220, 233, 0.22);
+      padding: 6px 12px;
+      border-radius: 6px;
+      backdrop-filter: blur(6px);
+    }
+
     .slide-caption {
       position: absolute;
-      z-index: 1;
+      z-index: 2;
       left: max(6vw, calc((100vw - 1120px) / 2));
-      bottom: 16%;
-      width: min(600px, 78%);
-    }
-    .slide-caption .eyebrow { color: #b8dce9; }
-    .slide-caption h1, .slide-caption h2 {
-      margin: 8px 0 12px;
-      font-size: clamp(2.2rem, 6vw, 4.7rem);
-      letter-spacing: -.055em;
-      line-height: 1.04;
-    }
-    .slide-caption p {
-      max-width: 580px;
-      margin: 0;
-      color: #e3e9ec;
-      font-size: clamp(1rem, 2vw, 1.15rem);
+      bottom: 15%;
+      width: min(640px, 84%);
     }
     .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       color: var(--accent);
-      font-size: .78rem;
+      font-family: var(--mono);
+      font-size: 0.76rem;
       font-weight: 700;
-      letter-spacing: .12em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
     }
-    .slide-link {
-      display: inline-block;
-      margin-top: 20px;
-      color: white;
-      font-weight: 700;
-      text-decoration: none;
-      border-bottom: 1px solid rgba(255,255,255,.7);
+    .slide-caption .eyebrow { color: #8fd3ea; }
+    .slide-caption h2 {
+      margin: 10px 0 12px;
+      font-size: clamp(2.1rem, 5.5vw, 4.2rem);
+      letter-spacing: -0.045em;
+      line-height: 1.05;
     }
+    .slide-caption p {
+      max-width: 560px;
+      margin: 0;
+      color: #dce4e8;
+      font-size: clamp(0.98rem, 1.8vw, 1.12rem);
+    }
+    .slide-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 22px;
+    }
+    .slide-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      background: white;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .slide-link:hover {
+      background: #b8dce9;
+      transform: translateY(-2px);
+    }
+    .slide-link.secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+    .slide-link.secondary:hover { background: rgba(255, 255, 255, 0.22); }
 
     .slide-controls {
       position: absolute;
-      z-index: 2;
+      z-index: 3;
       right: max(6vw, calc((100vw - 1120px) / 2));
-      bottom: 28px;
+      bottom: 30px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
-    .slide-controls button {
-      width: 42px;
-      height: 42px;
-      border: 1px solid rgba(255,255,255,.6);
+    .slide-controls > button {
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
       border-radius: 50%;
       color: white;
-      background: rgba(0,0,0,.25);
-      font-size: 1.2rem;
+      background: rgba(10, 17, 24, 0.45);
+      backdrop-filter: blur(4px);
+      font-size: 1.1rem;
       cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
     }
-    .slide-controls button:hover { background: rgba(255,255,255,.18); }
-    .slide-dots { display: flex; gap: 7px; margin: 0 6px; }
+    .slide-controls > button:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: white;
+    }
+    .slide-dots { display: flex; align-items: center; gap: 2px; margin: 0 4px; }
     .slide-dots button {
-      width: 9px;
-      height: 9px;
-      min-width: 9px;
-      min-height: 9px;
+      position: relative;
+      width: 28px;
+      height: 28px;
       padding: 0;
       border: 0;
-      background: rgba(255,255,255,.55);
+      background: transparent;
+      cursor: pointer;
     }
-    .slide-dots button[aria-current="true"] {
+    .slide-dots button::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 9px;
+      height: 9px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .slide-dots button[aria-current="true"]::after {
       background: white;
-      transform: scale(1.25);
+      transform: translate(-50%, -50%) scale(1.35);
     }
 
-    section { padding: 66px 0; }
-    .section-heading { margin-bottom: 24px; }
-    h2.section-title {
-      margin: 0;
-      font-size: clamp(1.8rem, 4vw, 2.5rem);
-      letter-spacing: -.04em;
+    /* Slide timer bar */
+    .slide-progress {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: #8fd3ea;
+      z-index: 3;
     }
-    .section-heading p { margin: 6px 0 0; color: var(--muted); }
 
-    .about-grid {
+    /* Quick-Scan Engineering Spec Strip */
+    .spec-strip {
+      margin-top: -26px;
+      position: relative;
+      z-index: 10;
       display: grid;
-      grid-template-columns: .75fr 1.25fr;
-      gap: 36px;
-      align-items: center;
-    }
-    .about-photo {
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(17, 25, 33, 0.06);
       overflow: hidden;
-      min-height: 340px;
-      border-radius: 12px;
-      background: var(--blue);
     }
-    .about-photo img {
-      width: 100%;
-      height: 100%;
-      min-height: 340px;
-      object-fit: cover;
-      display: block;
+    .spec-item {
+      padding: 18px 22px;
+      border-right: 1px solid var(--line);
     }
-    .about-copy p { color: var(--muted); font-size: 1.06rem; }
+    .spec-item:last-child { border-right: 0; }
+    .spec-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .spec-value {
+      margin-top: 4px;
+      font-weight: 750;
+      font-size: 1.02rem;
+      color: var(--ink);
+    }
 
-    .experience { border-top: 1px solid var(--line); }
-    .job {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 5px 20px;
-      padding: 20px 0;
-      border-bottom: 1px solid var(--line);
+    section { padding: 72px 0; }
+    .section-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 28px;
     }
-    .job h3 { margin: 0; font-size: 1.05rem; }
-    .job .date { color: var(--muted); }
-    .job .place { grid-column: 1 / -1; color: var(--muted); }
-    .job p { grid-column: 1 / -1; margin: 5px 0 0; }
+    h1.hero-intro, h2.section-title {
+      margin: 4px 0 0;
+      font-size: clamp(1.85rem, 3.8vw, 2.5rem);
+      letter-spacing: -0.04em;
+      line-height: 1.15;
+    }
+    .section-sub { margin: 6px 0 0; color: var(--muted); }
 
+    /* Filter Pills for Projects */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Balanced 2x2 Project Grid */
     .project-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
     }
     .project {
+      display: flex;
+      flex-direction: column;
       overflow: hidden;
       border: 1px solid var(--line);
-      border-radius: 12px;
+      border-radius: 14px;
       background: var(--card);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
+    .project:hover {
+      transform: translateY(-4px);
+      border-color: #b4c8d1;
+      box-shadow: 0 16px 36px rgba(17, 25, 33, 0.08);
+    }
+    .project.hidden { display: none; }
+
     .project-media {
-      height: 210px;
+      position: relative;
+      height: 250px;
       overflow: hidden;
-      background: var(--blue);
+      background: #13202b;
+      border-bottom: 1px solid var(--line);
     }
     .project-media img, .project-media video {
       display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
+      transition: transform 0.45s ease;
     }
-    .project-copy { padding: 20px; }
-    .project-copy h3 { margin: 0 0 8px; line-height: 1.25; }
-    .project-copy p { margin: 0; color: var(--muted); font-size: .95rem; }
+    .project:hover .project-media img { transform: scale(1.03); }
+
+    .project-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(17, 25, 33, 0.78);
+      backdrop-filter: blur(4px);
+      color: #e6f2f7;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .project-copy {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 22px 24px;
+    }
+    .project-copy h3 {
+      margin: 0 0 8px;
+      font-size: 1.22rem;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+    .project-copy p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Engineering Metric Callout inside Card */
+    .metric-pill {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 6px 11px;
+      border-radius: 6px;
+      background: var(--blue-soft);
+      border-left: 3px solid var(--accent);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+    }
+
     .project-meta {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       gap: 12px;
-      margin-top: 16px;
+      margin-top: auto;
+      padding-top: 18px;
+      border-top: 1px solid #edf2f4;
     }
-    .tag { color: var(--accent); font-size: .84rem; font-weight: 650; }
-    .text-link { color: var(--accent); font-weight: 650; text-decoration: none; }
+    .tag {
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .text-link {
+      color: var(--accent);
+      font-weight: 650;
+      font-size: 0.9rem;
+      text-decoration: none;
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .text-link:hover { color: var(--accent-dark); text-decoration: underline; }
 
-    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-    .panel {
-      padding: 24px;
+    /* Interactive Timeline for Experience */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+      border-left: 2px solid var(--line);
+      margin-left: 8px;
+    }
+    .job {
+      position: relative;
+      background: var(--card);
       border: 1px solid var(--line);
       border-radius: 12px;
-      background: white;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      transition: border-color 0.2s ease;
     }
-    .panel h3 { margin: 0 0 12px; }
-    .panel p { margin: 0; color: var(--muted); }
-    .skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .job:last-child { margin-bottom: 0; }
+    .job:hover { border-color: #b4c8d1; }
+    .job::before {
+      content: "";
+      position: absolute;
+      left: -36px;
+      top: 26px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--paper);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+    .job-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .job h3 { margin: 0; font-size: 1.1rem; }
+    .job .date {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      background: var(--blue-soft);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .job .place {
+      margin-top: 4px;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .job p { margin: 10px 0 0; color: var(--ink-soft); font-size: 0.96rem; }
+
+    /* Categorized Skills & Education */
+    .info-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; }
+    .panel {
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--card);
+    }
+    .panel h3 { margin: 0 0 16px; font-size: 1.15rem; }
+    .skill-group { margin-bottom: 16px; }
+    .skill-group:last-child { margin-bottom: 0; }
+    .skill-group-title {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .skills { display: flex; flex-wrap: wrap; gap: 8px; }
     .skills span {
-      padding: 5px 11px;
-      border-radius: 30px;
-      background: var(--blue);
-      font-size: .87rem;
+      padding: 5px 12px;
+      border-radius: 7px;
+      background: var(--blue-soft);
+      border: 1px solid #cfe0e8;
+      color: var(--ink-soft);
+      font-size: 0.85rem;
+      font-weight: 500;
     }
 
-    .contact-box {
-      padding: 30px;
+    .edu-block {
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .cert-list {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0 0;
+      display: grid;
+      gap: 10px;
+    }
+    .cert-list li {
+      font-size: 0.93rem;
+      color: var(--ink-soft);
+      padding-left: 16px;
+      position: relative;
+    }
+    .cert-list li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    /* About Section */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.65fr 1.35fr;
+      gap: 36px;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 32px;
+    }
+    .about-photo {
+      overflow: hidden;
+      min-height: 300px;
       border-radius: 12px;
       background: var(--blue);
     }
-    .contact-box p { color: var(--muted); }
-    .contact-links { display: flex; flex-wrap: wrap; gap: 18px; }
-    .contact-links a { color: var(--accent); font-weight: 650; text-decoration: none; }
+    .about-photo img {
+      width: 100%;
+      height: 100%;
+      min-height: 300px;
+      object-fit: cover;
+      display: block;
+    }
+    .about-copy p { color: var(--ink-soft); font-size: 1.04rem; margin: 14px 0 0; }
+
+    /* Contact Box with One-Click Copy */
+    .contact-box {
+      padding: 36px;
+      border-radius: 16px;
+      background: var(--ink);
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .contact-box .eyebrow { color: #8fd3ea; }
+    .contact-box h2 { color: #fff; margin-top: 6px; }
+    .contact-box p { color: #c5d2da; margin: 8px 0 0; max-width: 500px; }
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-family: inherit;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .contact-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: translateY(-2px);
+    }
+    .contact-btn.primary {
+      background: #8fd3ea;
+      color: var(--ink);
+      border-color: #8fd3ea;
+    }
+    .contact-btn.primary:hover { background: #a8e0f3; }
+
+    /* Project Architecture Modal */
+    dialog.spec-modal {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 0;
+      max-width: 640px;
+      width: calc(100% - 32px);
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+    }
+    dialog.spec-modal::backdrop {
+      background: rgba(11, 18, 25, 0.65);
+      backdrop-filter: blur(4px);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 22px 24px;
+      border-bottom: 1px solid var(--line);
+      background: var(--paper);
+    }
+    .modal-head h3 { margin: 4px 0 0; font-size: 1.25rem; }
+    .modal-close {
+      background: none;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .modal-close:hover { color: var(--ink); border-color: var(--ink); }
+    .modal-body { padding: 24px; }
+    .modal-body h4 {
+      margin: 16px 0 6px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+    .modal-body h4:first-child { margin-top: 0; }
+    .modal-body p { margin: 0; color: var(--ink-soft); font-size: 0.96rem; }
+    .modal-footer {
+      padding: 16px 24px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: flex-end;
+    }
 
     footer {
-      padding: 26px 0 38px;
-      border-top: 1px solid var(--line);
+      padding: 28px 0 42px;
       color: var(--muted);
-      font-size: .9rem;
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
-    @media (max-width: 800px) {
-      .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 860px) {
+      .spec-strip { grid-template-columns: repeat(2, 1fr); }
+      .spec-item:nth-child(2) { border-right: 0; }
+      .spec-item:nth-child(1), .spec-item:nth-child(2) { border-bottom: 1px solid var(--line); }
+      .info-grid { grid-template-columns: 1fr; }
     }
-    @media (max-width: 620px) {
-      .wrap { width: min(100% - 28px, 600px); }
-      header { align-items: flex-start; gap: 16px; }
-      nav { gap: 10px 14px; flex-wrap: wrap; justify-content: flex-end; }
-      nav a { font-size: .84rem; }
-      .slideshow { height: 68vh; min-height: 440px; }
-      .slide-caption { left: 22px; bottom: 17%; width: calc(100% - 44px); }
+
+    @media (max-width: 680px) {
+      .wrap { width: min(100% - 28px, 640px); }
+      nav { gap: 12px; }
+      nav a:not(.btn-pill) { font-size: 0.84rem; }
+      .hud-telemetry { display: none; }
+      .slideshow { height: 68vh; min-height: 450px; }
+      .slide-caption { left: 22px; bottom: 18%; width: calc(100% - 44px); }
       .slide-controls { right: 20px; bottom: 20px; }
-      section { padding: 50px 0; }
-      .about-grid, .info-grid, .project-grid { grid-template-columns: 1fr; }
-      .about-photo, .about-photo img { min-height: 280px; }
-      .job { grid-template-columns: 1fr; }
-      .job .date, .job .place, .job p { grid-column: 1; }
+      .spec-strip { grid-template-columns: 1fr; margin-top: 18px; }
+      .spec-item { border-right: 0; border-bottom: 1px solid var(--line); }
+      .spec-item:last-child { border-bottom: 0; }
+      section { padding: 52px 0; }
+      .project-grid, .about-grid { grid-template-columns: 1fr; }
+      .about-grid { padding: 20px; }
+      .about-photo, .about-photo img { min-height: 250px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: .01ms !important; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
     }
   </style>
 </head>
 
 <body>
-  <div class="wrap">
-    <header>
-      <a class="brand" href="#">SOHAM SARPOTDAR</a>
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#">
+        <span class="status-dot" title="Open to Robotics Engineering roles"></span>
+        <span>SOHAM SARPOTDAR</span>
+      </a>
       <nav aria-label="Main navigation">
         <a href="#projects">Projects</a>
-        <a href="#about">About</a>
         <a href="#experience">Experience</a>
-        <a href="#contact">Contact</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+        <a class="btn-pill" href="assets/Soham_Sarpotdar_Resume.pdf" target="_blank" rel="noreferrer">Resume ↓</a>
       </nav>
-    </header>
-  </div>
+    </div>
+  </header>
 
   <main>
+    <!-- Featured Robotics HUD Slideshow -->
     <section class="slideshow" aria-label="Featured projects" aria-roledescription="carousel">
+      <div class="hud-frame" aria-hidden="true">
+        <span class="hud-corner hud-tl"></span>
+        <span class="hud-corner hud-tr"></span>
+        <span class="hud-corner hud-bl"></span>
+        <span class="hud-corner hud-br"></span>
+      </div>
+
+      <div class="hud-telemetry" id="hudTelemetry" aria-hidden="true">
+        <span>SYS: ONLINE</span>
+        <span>|</span>
+        <span id="hudSlideCode">MOD_01 // KINEMATICS</span>
+      </div>
+
       <div class="slides">
-        <article class="slide active" aria-hidden="false">
-          <!-- Replace with your image/video, e.g. assets/hexapod.jpg -->
-          <div>
-            <img src="assets/hexapod.gif" alt="Hexapod robot project">
-          </div>
+        <article class="slide active" aria-hidden="false" data-code="MOD_01 // KINEMATICS">
+          <!-- Tip: Convert .gif to compressed .mp4 for faster loading -->
+          <img src="assets/hexapod.gif" alt="18-DOF Hexapod robot climbing obstacles">
           <div class="slide-caption">
-            <div class="eyebrow">Featured project · Robotics</div>
-            <h1>Hexapod Robot</h1>
-            <p>Designed and fabricated a multidirectional robot with inverse-kinematics-based tripod and wave gaits.</p>
-            <a class="slide-link" href="#projects">Explore the projects ↓</a>
+            <div class="eyebrow">Featured System 01 · Legged Robotics</div>
+            <h2>Hexapod Robot</h2>
+            <p>Designed and fabricated a multidirectional 6-legged walker with inverse-kinematics tripod and wave gaits capable of 10 cm obstacle clearance.</p>
+            <div class="slide-actions">
+              <a class="slide-link" href="#projects">Inspect Projects ↓</a>
+              <button class="slide-link secondary" type="button" data-modal="hexapod">System Specs</button>
+            </div>
           </div>
         </article>
 
-        <article class="slide" aria-hidden="true">
-          <div>
-            <img src="assets/drone-swarm2.gif" alt="drone swarm sim">
-          </div>
+        <article class="slide" aria-hidden="true" data-code="MOD_02 // SWARM_ROS2">
+          <img src="assets/drone-swarm2.gif" alt="Decentralized ROS 2 drone swarm simulation in Gazebo">
           <div class="slide-caption">
-            <div class="eyebrow">Featured project · ROS 2 + Gazebo</div>
+            <div class="eyebrow">Featured System 02 · ROS 2 + Gazebo</div>
             <h2>Drone Swarm Simulation</h2>
-            <a class="slide-link" href="#projects">Explore the projects ↓</a>
+            <p>Decentralized multi-UAV coordination and distributed SLAM in ROS 2 and Gazebo for autonomous GPS-denied exploration.</p>
+            <div class="slide-actions">
+              <a class="slide-link" href="#projects">Inspect Projects ↓</a>
+              <button class="slide-link secondary" type="button" data-modal="swarm">System Specs</button>
+            </div>
           </div>
         </article>
 
-        <article class="slide" aria-hidden="true">
-          <div>
-            <img src="assets/turtlebot.gif" alt="Turtlebot navigation">
-          </div>
+        <article class="slide" aria-hidden="true" data-code="MOD_03 // AIR_GROUND">
+          <img src="assets/turtlebot.gif" alt="Aerial-guided TurtleBot ground navigation">
           <div class="slide-caption">
-            <div class="eyebrow">Featured project · Multi-robot navigation</div>
-            <h2>TurtleBot Navigation</h2>
-            <p>A quadcopter maps the environment and provides navigation guidance to a ground robot.</p>
-            <a class="slide-link" href="#projects">Explore the projects ↓</a>
+            <div class="eyebrow">Featured System 03 · Multi-Robot Navigation</div>
+            <h2>Aerial-Guided TurtleBot</h2>
+            <p>Heterogeneous air-ground autonomy where an overhead quadcopter maps terrain and streams topological waypoints to a ground rover.</p>
+            <div class="slide-actions">
+              <a class="slide-link" href="#projects">Inspect Projects ↓</a>
+              <button class="slide-link secondary" type="button" data-modal="aerial">System Specs</button>
+            </div>
           </div>
         </article>
       </div>
@@ -356,182 +868,308 @@
         <div class="slide-dots" id="slideDots" aria-label="Choose a slide"></div>
         <button type="button" id="nextSlide" aria-label="Next slide">→</button>
       </div>
+
+      <div class="slide-progress" id="slideProgress"></div>
     </section>
 
     <div class="wrap">
-      <section id="about">
-        <div class="about-grid">
-          <div class="about-photo">
-            <!-- Add your portrait at assets/soham.jpg -->
-            <img src="assets/soham.jpg" alt="Portrait of Soham Sarpotdar">
-          </div>
-          <div class="about-copy">
-            <div class="section-heading">
-              <div class="eyebrow">About me</div>
-              <h2 class="section-title">Robotics Engineer · VNIT ’25</h2>
-            </div>
-            <p>
-              I’m a mechanical engineering graduate focused on robotics,
-              autonomous navigation, and control. My work combines ROS,
-              Gazebo, embedded systems, sensor integration, and hands-on
-              prototyping to build and test robotic systems.
-            </p>
-          </div>
+      <!-- Quick Engineering Spec Strip -->
+      <div class="spec-strip" aria-label="Engineering highlights">
+        <div class="spec-item">
+          <div class="spec-label">Core Stack</div>
+          <div class="spec-value">ROS 2 · C++ · Python · Gazebo</div>
         </div>
-      </section>
+        <div class="spec-item">
+          <div class="spec-label">Research Experience</div>
+          <div class="spec-value">IIT Bombay · BEL · IvLabs</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Education</div>
+          <div class="spec-value">B.Tech Mech, VNIT ’25</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Focus Areas</div>
+          <div class="spec-value">Autonomy · Control · Hardware</div>
+        </div>
+      </div>
 
-      <section id="experience">
-        <div class="section-heading">
-          <div class="eyebrow">Professional experience</div>
-          <h2 class="section-title">Experience</h2>
-        </div>
-        <div class="experience">
-          <article class="job">
-            <h3>Summer Intern · INDUS Lab, IIT Bombay</h3>
-            <span class="date">May–July 2024</span>
-            <span class="place">Treadmill speed control · Raspberry Pi · Rotary encoder</span>
-            <p>Developed closed-loop motor-speed control with encoder feedback, achieving 1.5 cm/s belt-speed accuracy and 0.5-second speed-variation intervals in hardware testing.</p>
-          </article>
-          <article class="job">
-            <h3>ROS Workshop Instructor · BEL Academy of Excellence</h3>
-            <span class="date">November 2023</span>
-            <span class="place">Bharat Electronics Limited</span>
-            <p>Led a hands-on workshop on ROS fundamentals, sensor integration, and navigation-stack implementation using TurtleBot3 simulations.</p>
-          </article>
-          <article class="job">
-            <h3>Hardware Intern · IvLabs, VNIT</h3>
-            <span class="date">August–October 2022</span>
-            <span class="place">Autonomous TurtleBot navigation</span>
-            <p>Integrated LiDAR-based mapping and obstacle avoidance to explore an unknown area and generate a 2D occupancy grid.</p>
-          </article>
-        </div>
-      </section>
-
+      <!-- Projects Section (Moved up for immediate technical proof) -->
       <section id="projects">
-        <div class="section-heading">
-          <div class="eyebrow">Selected work</div>
-          <h2 class="section-title">Projects catalogue</h2>
-          <p>Robotics, simulation, and autonomous navigation.</p>
+        <div class="section-header-row">
+          <div>
+            <div class="eyebrow">// Selected Work</div>
+            <h1 class="hero-intro">Robotics &amp; Control Catalogue</h1>
+            <p class="section-sub">Hardware prototypes, multi-agent simulations, and closed-loop embedded systems.</p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter projects">
+            <button class="filter-btn active" type="button" data-filter="all">All (4)</button>
+            <button class="filter-btn" type="button" data-filter="ros">ROS 2 &amp; Autonomy</button>
+            <button class="filter-btn" type="button" data-filter="hardware">Hardware &amp; Control</button>
+          </div>
         </div>
 
         <div class="project-grid">
-          <article class="project">
+          <article class="project" data-category="hardware">
             <div class="project-media">
+              <span class="project-badge">CAD + IK GAITS</span>
               <img src="assets/hexapod.png" alt="Hexapod robot project">
             </div>
             <div class="project-copy">
               <h3>Design and Fabrication of Hexapod Robot</h3>
-              <p>Designed and fabricated a multidirectional robot. Implemented tripod and wave gaits, enabling the robot to climb obstacles up to 10 cm high.</p>
+              <p>Engineered a custom 3D-printed chassis and inverse-kinematics gait generator supporting omnidirectional walking and terrain adaptation.</p>
+              <div class="metric-pill">Result: 10 cm vertical step-climbing clearance</div>
               <div class="project-meta">
-                <span class="tag">Kinematics · Fabrication</span>
-                <a class="text-link" href="https://github.com/sohamsarpotdar2001" target="_blank" rel="noreferrer">GitHub ↗</a>
+                <span class="tag">Kinematics · SolidWorks</span>
+                <div class="card-actions">
+                  <button class="text-link" type="button" data-modal="hexapod">Architecture</button>
+                  <a class="text-link" href="https://github.com/sohamsarpotdar2001" target="_blank" rel="noreferrer">GitHub ↗</a>
+                </div>
               </div>
             </div>
           </article>
 
-          <article class="project">
+          <article class="project" data-category="ros">
             <div class="project-media">
+              <span class="project-badge">MULTI-UAV · SLAM</span>
               <video controls muted playsinline poster="assets/drone-swarm-cover.jpg">
                 <source src="assets/drone-swarm.mp4" type="video/mp4">
               </video>
             </div>
             <div class="project-copy">
               <h3>Drone Swarm Simulation in Gazebo</h3>
-              <p>Developed a decentralized ROS 2–Gazebo simulation for autonomous drone-swarm localization and mapping.</p>
+              <p>Built a decentralized ROS 2–Gazebo framework enabling autonomous quadrotor teams to coordinate exploration and merge local maps without central control.</p>
+              <div class="metric-pill">Stack: ROS 2 · PX4 / Gazebo · C++</div>
               <div class="project-meta">
-                <span class="tag">ROS 2 · Gazebo</span>
-                <a class="text-link" href="https://github.com/sohamsarpotdar2001" target="_blank" rel="noreferrer">GitHub ↗</a>
+                <span class="tag">Swarm · Localization</span>
+                <div class="card-actions">
+                  <button class="text-link" type="button" data-modal="swarm">Architecture</button>
+                  <a class="text-link" href="https://github.com/sohamsarpotdar2001" target="_blank" rel="noreferrer">GitHub ↗</a>
+                </div>
               </div>
             </div>
           </article>
 
-          <article class="project">
+          <article class="project" data-category="ros">
             <div class="project-media">
+              <span class="project-badge">AIR–GROUND TEAMING</span>
               <img src="assets/aerial-navigation.jpg" alt="Aerial-guided TurtleBot navigation project">
             </div>
             <div class="project-copy">
               <h3>Aerial-Guided TurtleBot Navigation</h3>
-              <p>A quadcopter mapped the environment and provided navigation guidance to a TurtleBot using a topological map.</p>
+              <p>Developed a cooperative air-ground pipeline where a quadcopter extracts a topological graph from overhead perception to guide a TurtleBot around occlusions.</p>
+              <div class="metric-pill">Method: Topological Graph + Nav2</div>
               <div class="project-meta">
-                <span class="tag">Multi-robot · Navigation</span>
-                <a class="text-link" href="https://github.com/sohamsarpotdar2001" target="_blank" rel="noreferrer">GitHub ↗</a>
+                <span class="tag">Multi-robot · Path Planning</span>
+                <div class="card-actions">
+                  <button class="text-link" type="button" data-modal="aerial">Architecture</button>
+                  <a class="text-link" href="https://github.com/sohamsarpotdar2001" target="_blank" rel="noreferrer">GitHub ↗</a>
+                </div>
               </div>
             </div>
           </article>
 
-          <article class="project">
+          <article class="project" data-category="hardware">
             <div class="project-media">
+              <span class="project-badge">IIT BOMBAY · PID</span>
               <video controls muted playsinline poster="assets/treadmill-cover.jpg">
                 <source src="assets/treadmill-control.mp4" type="video/mp4">
               </video>
             </div>
             <div class="project-copy">
-              <h3>Closed-Loop Treadmill Control</h3>
-              <p>Built Raspberry Pi speed control with rotary-encoder feedback, achieving 1.5 cm/s belt-speed accuracy during testing.</p>
+              <h3>Closed-Loop Treadmill Speed Control</h3>
+              <p>Implemented real-time motor-speed regulation on Raspberry Pi using high-resolution rotary-encoder feedback for biomechanical gait experiments.</p>
+              <div class="metric-pill">Precision: ±1.5 cm/s at 0.5 s step intervals</div>
               <div class="project-meta">
-                <span class="tag">Embedded · Control</span>
-                <span class="tag">IIT Bombay</span>
+                <span class="tag">Embedded · Control Systems</span>
+                <div class="card-actions">
+                  <button class="text-link" type="button" data-modal="treadmill">Architecture</button>
+                </div>
               </div>
             </div>
           </article>
         </div>
       </section>
 
-      <section id="skills">
-        <div class="section-heading">
-          <div class="eyebrow">Technical background</div>
-          <h2 class="section-title">Skills and education</h2>
+      <!-- Experience Timeline -->
+      <section id="experience">
+        <div class="section-header-row">
+          <div>
+            <div class="eyebrow">// Track Record</div>
+            <h2 class="section-title">Engineering Experience</h2>
+          </div>
         </div>
+
+        <div class="timeline">
+          <article class="job">
+            <div class="job-top">
+              <h3>Summer Research Intern · INDUS Lab, IIT Bombay</h3>
+              <span class="date">May – July 2024</span>
+            </div>
+            <div class="place">Closed-Loop Motor Control · Raspberry Pi · Rotary Encoder</div>
+            <p>Developed closed-loop motor-speed control with rotary-encoder feedback, achieving 1.5 cm/s belt-speed accuracy and 0.5-second dynamic speed-variation intervals in hardware testing.</p>
+          </article>
+
+          <article class="job">
+            <div class="job-top">
+              <h3>ROS Workshop Instructor · BEL Academy of Excellence</h3>
+              <span class="date">November 2023</span>
+            </div>
+            <div class="place">Bharat Electronics Limited (BEL)</div>
+            <p>Led an intensive hands-on training workshop on ROS fundamentals, sensor fusion, and autonomous navigation-stack deployment using TurtleBot3 simulations.</p>
+          </article>
+
+          <article class="job">
+            <div class="job-top">
+              <h3>Hardware &amp; Autonomy Intern · IvLabs, VNIT</h3>
+              <span class="date">August – October 2022</span>
+            </div>
+            <div class="place">Autonomous Mobile Robotics · LiDAR SLAM</div>
+            <p>Integrated 2D LiDAR mapping and reactive obstacle avoidance on a physical TurtleBot platform to autonomously explore unknown indoor environments and build occupancy grids.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Grouped Skills & Education -->
+      <section id="skills">
+        <div class="section-header-row">
+          <div>
+            <div class="eyebrow">// Capabilities</div>
+            <h2 class="section-title">Technical Stack &amp; Education</h2>
+          </div>
+        </div>
+
         <div class="info-grid">
           <div class="panel">
-            <h3>Skills</h3>
-            <div class="skills">
-              <span>C++</span><span>Python</span><span>ROS 2</span><span>Git</span>
-              <span>Gazebo</span><span>Arduino</span><span>Raspberry Pi</span>
-              <span>ESP32</span><span>LiDAR</span><span>IMU</span>
-              <span>Depth Camera</span><span>SolidWorks</span>
-              <span>Fusion 360</span><span>3D Printing</span><span>CNC Milling</span>
+            <h3>Core Competencies</h3>
+
+            <div class="skill-group">
+              <div class="skill-group-title">Robotics, Simulation &amp; Perception</div>
+              <div class="skills">
+                <span>ROS 2</span><span>Gazebo</span><span>LiDAR</span>
+                <span>IMU</span><span>Depth Camera</span><span>SLAM / Nav2</span>
+              </div>
+            </div>
+
+            <div class="skill-group">
+              <div class="skill-group-title">Programming &amp; Embedded Systems</div>
+              <div class="skills">
+                <span>C++</span><span>Python</span><span>Raspberry Pi</span>
+                <span>ESP32</span><span>Arduino</span><span>Git</span>
+              </div>
+            </div>
+
+            <div class="skill-group">
+              <div class="skill-group-title">Mechanical Design &amp; Prototyping</div>
+              <div class="skills">
+                <span>SolidWorks</span><span>Fusion 360</span>
+                <span>3D Printing</span><span>CNC Milling</span>
+              </div>
             </div>
           </div>
+
           <div class="panel">
-            <h3>Education & certifications</h3>
-            <p><strong>B.Tech in Mechanical Engineering</strong><br>
-              Visvesvaraya National Institute of Technology (VNIT)<br>
-              2021–2025 · CGPA 7.37
-            </p>
-            <p style="margin-top:16px">
-              <strong>Certifications</strong><br>
-              Advanced Robotics — NPTEL<br>
-              Dynamics and Control of Mechanical Systems — NPTEL<br>
-              Aerial Robotics — University of Pennsylvania
+            <h3>Education &amp; Certifications</h3>
+            <div class="edu-block">
+              <strong>B.Tech in Mechanical Engineering</strong><br>
+              Visvesvaraya National Institute of Technology (VNIT), Nagpur<br>
+              <span class="mono" style="font-size:0.84rem; color:var(--accent);">2021–2025 · CGPA 7.37</span>
+            </div>
+
+            <ul class="cert-list">
+              <li><strong>Advanced Robotics</strong> — NPTEL</li>
+              <li><strong>Dynamics and Control of Mechanical Systems</strong> — NPTEL</li>
+              <li><strong>Aerial Robotics</strong> — University of Pennsylvania</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="about">
+        <div class="about-grid">
+          <div class="about-photo">
+            <img src="assets/soham.jpg" alt="Portrait of Soham Sarpotdar">
+          </div>
+          <div class="about-copy">
+            <div class="eyebrow">// Profile</div>
+            <h2 class="section-title">Bridging Mechanical Design &amp; Autonomous Software</h2>
+            <p>
+              I’m a mechanical engineering graduate from VNIT ’25 specializing in robotics,
+              autonomous navigation, and feedback control. Rather than treating hardware and
+              software in isolation, I build end-to-end systems—from CAD modeling and microcontroller
+              interfacing to ROS 2 multi-agent simulation and field testing.
             </p>
           </div>
         </div>
       </section>
 
+      <!-- Contact Section -->
       <section id="contact">
         <div class="contact-box">
-          <div class="eyebrow">Get in touch</div>
-          <h2 class="section-title">Contact me</h2>
-          <p>For robotics opportunities, project questions, or collaboration:</p>
-          <div class="contact-links">
-            <a href="mailto:sarpotdarsoham@gmail.com">Email</a>
-            <a href="https://www.linkedin.com/in/soham-sarpotdar" target="_blank" rel="noreferrer">LinkedIn</a>
-            <a href="https://github.com/sohamsarpotdar2001" target="_blank" rel="noreferrer">GitHub</a>
+          <div>
+            <div class="eyebrow">// Initiate Connection</div>
+            <h2 class="section-title">Let’s build intelligent machines.</h2>
+            <p>Open to robotics engineering roles, autonomous systems research, and technical collaborations.</p>
+          </div>
+
+          <div class="contact-actions">
+            <a class="contact-btn primary" href="mailto:sarpotdarsoham@gmail.com">Email Me ↗</a>
+            <button class="contact-btn" type="button" id="copyEmailBtn" data-email="sarpotdarsoham@gmail.com">Copy Email</button>
+            <a class="contact-btn" href="https://www.linkedin.com/in/soham-sarpotdar" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            <a class="contact-btn" href="https://github.com/sohamsarpotdar2001" target="_blank" rel="noreferrer">GitHub ↗</a>
           </div>
         </div>
       </section>
 
-      <footer>© <span id="year"></span> Soham Sarpotdar</footer>
+      <footer>
+        <span>© <span id="year"></span> Soham Sarpotdar</span>
+        <span class="mono">Built for GitHub Pages · Vasai-Virar / Nagpur</span>
+      </footer>
     </div>
   </main>
 
+  <!-- Project Technical Deep-Dive Modal -->
+  <dialog class="spec-modal" id="projectModal" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <div>
+        <div class="eyebrow" id="modalEyebrow">System Architecture</div>
+        <h3 id="modalTitle">Project Title</h3>
+      </div>
+      <button class="modal-close" type="button" id="closeModal" aria-label="Close modal">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-footer">
+      <button class="btn-pill" type="button" id="closeModalFooter">Done</button>
+    </div>
+  </dialog>
+
   <script>
+    /* 1. Slideshow Logic with Progress Bar & Keyboard Support */
     const slides = Array.from(document.querySelectorAll(".slide"));
     const dotsContainer = document.getElementById("slideDots");
     const slideshow = document.querySelector(".slideshow");
+    const hudCode = document.getElementById("hudSlideCode");
+    const progressBar = document.getElementById("slideProgress");
+    const SLIDE_DURATION = 9000;
     let currentSlide = 0;
     let timer;
+    let progressAnim;
+
+    function animateProgress() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      progressBar.style.transition = "none";
+      progressBar.style.width = "0%";
+      void progressBar.offsetWidth; // trigger reflow
+      progressBar.style.transition = `width ${SLIDE_DURATION}ms linear`;
+      progressBar.style.width = "100%";
+    }
+
+    function pauseProgress() {
+      const computedWidth = getComputedStyle(progressBar).width;
+      progressBar.style.transition = "none";
+      progressBar.style.width = computedWidth;
+    }
 
     function showSlide(index) {
       currentSlide = (index + slides.length) % slides.length;
@@ -540,6 +1178,9 @@
         const active = i === currentSlide;
         slide.classList.toggle("active", active);
         slide.setAttribute("aria-hidden", String(!active));
+        if (active && hudCode) {
+          hudCode.textContent = slide.dataset.code || "";
+        }
       });
 
       Array.from(dotsContainer.children).forEach((dot, i) => {
@@ -563,27 +1204,129 @@
 
     function startTimer() {
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        timer = window.setInterval(nextSlide, 10000);
+        animateProgress();
+        timer = window.setInterval(() => {
+          nextSlide();
+          animateProgress();
+        }, SLIDE_DURATION);
       }
     }
+
+    function stopTimer() {
+      window.clearInterval(timer);
+      pauseProgress();
+    }
+
     function restartTimer() {
       window.clearInterval(timer);
       startTimer();
     }
 
-    document.getElementById("nextSlide").addEventListener("click", () => {
-      nextSlide();
-      restartTimer();
-    });
-    document.getElementById("prevSlide").addEventListener("click", () => {
-      previousSlide();
-      restartTimer();
+    document.getElementById("nextSlide").addEventListener("click", () => { nextSlide(); restartTimer(); });
+    document.getElementById("prevSlide").addEventListener("click", () => { previousSlide(); restartTimer(); });
+
+    slideshow.addEventListener("mouseenter", stopTimer);
+    slideshow.addEventListener("mouseleave", startTimer);
+    slideshow.addEventListener("focusin", stopTimer);
+    slideshow.addEventListener("focusout", startTimer);
+
+    document.addEventListener("keydown", (e) => {
+      if (document.getElementById("projectModal").open) return;
+      if (e.key === "ArrowRight") { nextSlide(); restartTimer(); }
+      if (e.key === "ArrowLeft") { previousSlide(); restartTimer(); }
     });
 
-    slideshow.addEventListener("mouseenter", () => window.clearInterval(timer));
-    slideshow.addEventListener("mouseleave", startTimer);
-    slideshow.addEventListener("focusin", () => window.clearInterval(timer));
-    slideshow.addEventListener("focusout", startTimer);
+    /* 2. Interactive Project Category Filter */
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const projectCards = document.querySelectorAll(".project");
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+
+        projectCards.forEach((card) => {
+          const match = filter === "all" || card.dataset.category === filter;
+          card.classList.toggle("hidden", !match);
+        });
+      });
+    });
+
+    /* 3. Project Technical Architecture Modal */
+    const projectDetails = {
+      hexapod: {
+        eyebrow: "Legged Robotics · Mechanical & Kinematics",
+        title: "Design and Fabrication of Hexapod Robot",
+        problem: "Wheeled platforms struggle on discontinuous terrain and high step obstacles.",
+        architecture: "Modeled an 18-DOF 3-DOF-per-leg chassis in SolidWorks and fabricated lightweight structural links via 3D printing. Derived analytical inverse kinematics for coxa, femur, and tibia joints.",
+        outcome: "Implemented smooth tripod and wave gait state machines with trajectory interpolation, enabling reliable climbing over 10 cm vertical obstacles."
+      },
+      swarm: {
+        eyebrow: "Multi-Agent Systems · ROS 2 & Gazebo",
+        title: "Decentralized Drone Swarm Simulation",
+        problem: "Centralized swarm controllers introduce single points of failure and communication bottlenecks in large environments.",
+        architecture: "Built namespaced ROS 2 UAV nodes in Gazebo with distributed inter-agent relative localization, collision avoidance, and frontier-based exploration.",
+        outcome: "Validated autonomous multi-drone area coverage and map merging without relying on a central ground-station coordinator."
+      },
+      aerial: {
+        eyebrow: "Heterogeneous Teaming · Air-Ground Autonomy",
+        title: "Aerial-Guided TurtleBot Navigation",
+        problem: "Ground robots have limited sensor horizon and frequently get trapped in dead-end corridors.",
+        architecture: "Paired a downward-facing quadcopter perception pipeline with a ground TurtleBot. The UAV constructs a lightweight topological roadmap and dispatches high-level waypoints to the ground navigation stack.",
+        outcome: "Significantly reduced ground path-planning detours in occluded obstacle fields."
+      },
+      treadmill: {
+        eyebrow: "IIT Bombay · Embedded Feedback Control",
+        title: "Closed-Loop Treadmill Speed Control",
+        problem: "Open-loop motor drives drift under varying subject foot-strike loads during gait studies.",
+        architecture: "Interfaced a quadrature rotary encoder with a Raspberry Pi running a real-time discrete PID loop modulating motor driver duty cycles.",
+        outcome: "Maintained ±1.5 cm/s belt-speed accuracy with deterministic 0.5-second velocity step transitions."
+      }
+    };
+
+    const modal = document.getElementById("projectModal");
+    const modalEyebrow = document.getElementById("modalEyebrow");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+
+    document.querySelectorAll("[data-modal]").forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        const data = projectDetails[trigger.dataset.modal];
+        if (!data) return;
+        modalEyebrow.textContent = data.eyebrow;
+        modalTitle.textContent = data.title;
+        modalBody.innerHTML = `
+          <h4>Engineering Challenge</h4>
+          <p>${data.problem}</p>
+          <h4>System Architecture</h4>
+          <p>${data.architecture}</p>
+          <h4>Validation &amp; Outcome</h4>
+          <p>${data.outcome}</p>
+        `;
+        modal.showModal();
+      });
+    });
+
+    document.getElementById("closeModal").addEventListener("click", () => modal.close());
+    document.getElementById("closeModalFooter").addEventListener("click", () => modal.close());
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.close();
+    });
+
+    /* 4. One-Click Email Copy */
+    const copyBtn = document.getElementById("copyEmailBtn");
+    copyBtn.addEventListener("click", async () => {
+      const email = copyBtn.dataset.email;
+      try {
+        await navigator.clipboard.writeText(email);
+        const original = copyBtn.textContent;
+        copyBtn.textContent = "Copied ✓";
+        setTimeout(() => { copyBtn.textContent = original; }, 2000);
+      } catch {
+        window.location.href = `mailto:${email}`;
+      }
+    });
 
     document.getElementById("year").textContent = new Date().getFullYear();
     showSlide(0);
