@@ -54,7 +54,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(7, 11, 15, 0.82);
+      background: rgba(7, 11, 15, 0.85);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
@@ -125,15 +125,15 @@
       box-shadow: 0 0 20px rgba(0, 229, 255, 0.35);
     }
 
-    /* Interactive Split Hero with Live Kinematics Canvas */
+    /* Interactive Split Hero with Live Multi-UAV Swarm Canvas */
     .hero {
       position: relative;
-      padding: 56px 0 48px;
+      padding: 54px 0 48px;
       border-bottom: 1px solid var(--border);
     }
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: 1.05fr 0.95fr;
       gap: 32px;
       align-items: center;
     }
@@ -152,7 +152,7 @@
     }
     .hero h1 {
       margin: 0;
-      font-size: clamp(2.4rem, 5vw, 4.1rem);
+      font-size: clamp(2.35rem, 4.8vw, 4rem);
       font-weight: 700;
       line-height: 1.04;
       letter-spacing: -0.04em;
@@ -165,8 +165,8 @@
     .hero-lead {
       margin: 18px 0 26px;
       color: var(--muted);
-      font-size: 1.08rem;
-      max-width: 560px;
+      font-size: 1.06rem;
+      max-width: 540px;
     }
     .hero-ctas {
       display: flex;
@@ -208,8 +208,8 @@
       color: var(--cyan);
     }
 
-    /* Interactive Kinematics Sandbox Card */
-    .kinematics-box {
+    /* Multi-UAV Swarm Sandbox Card */
+    .swarm-box {
       position: relative;
       background: var(--bg-panel);
       border: 1px solid var(--border-bright);
@@ -217,10 +217,12 @@
       overflow: hidden;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
     }
-    .kinematics-header {
+    .swarm-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
       padding: 10px 14px;
       background: #0a0f14;
       border-bottom: 1px solid var(--border);
@@ -228,28 +230,48 @@
       font-size: 0.72rem;
       color: var(--muted);
     }
-    .kinematics-header .live-pill {
-      color: var(--amber);
+    .mode-switch {
       display: flex;
-      align-items: center;
-      gap: 6px;
+      gap: 4px;
     }
-    #ikCanvas {
+    .mode-btn {
+      padding: 3px 8px;
+      background: #111922;
+      border: 1px solid var(--border-bright);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .mode-btn:hover { color: var(--text); border-color: var(--cyan); }
+    .mode-btn.active {
+      background: var(--cyan-dim);
+      border-color: var(--cyan);
+      color: var(--cyan);
+      font-weight: 700;
+    }
+    #swarmCanvas {
       display: block;
       width: 100%;
-      height: 310px;
+      height: 330px;
       cursor: crosshair;
     }
-    .kinematics-footer {
+    .swarm-footer {
       display: flex;
       justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
       padding: 9px 14px;
       background: #0a0f14;
       border-top: 1px solid var(--border);
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       color: var(--cyan);
     }
+    .swarm-hint { color: var(--amber); }
 
     /* Section Headings */
     section { padding: 76px 0; }
@@ -276,7 +298,7 @@
       letter-spacing: -0.03em;
     }
 
-    /* Featured Hardware Telemetry Deck (Replaces standard carousel) */
+    /* Featured Hardware Telemetry Deck */
     .deck {
       display: grid;
       grid-template-columns: 310px 1fr;
@@ -355,7 +377,6 @@
       object-fit: cover;
       display: block;
     }
-    /* Scanline overlay on media */
     .deck-media::after {
       content: "";
       position: absolute;
@@ -511,7 +532,7 @@
     }
     .link-action:hover { text-decoration: underline; }
 
-    /* ROS Node / Experience Log */
+    /* Experience Execution Logs */
     .log-list {
       display: grid;
       gap: 16px;
@@ -546,7 +567,7 @@
     }
     .log-entry p { margin: 0; color: var(--muted); font-size: 0.95rem; }
 
-    /* Interactive ROS Topic Graph / Skills Matrix */
+    /* Skills Matrix */
     .matrix-grid {
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
@@ -751,18 +772,18 @@
   </header>
 
   <main>
-    <!-- Hero with Live Interactive 2-Link Inverse Kinematics Simulator -->
+    <!-- Hero with Live Multi-UAV Swarm Consensus Simulator -->
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
           <div class="terminal-tag">
-            <span>●</span> VNIT ’25 · MECHANICAL &amp; AUTONOMOUS SYSTEMS
+            <span>●</span> VNIT ’25 · AUTONOMOUS &amp; MULTI-UAV SYSTEMS
           </div>
           <h1>
-            Engineering machines that <span class="accent-text">sense, plan &amp; move.</span>
+            Engineering machines that <span class="accent-text">sense, plan &amp; coordinate.</span>
           </h1>
           <p class="hero-lead">
-            Robotics engineer bridging physical hardware fabrication, closed-loop feedback control, and decentralized ROS 2 multi-agent autonomy.
+            Robotics engineer bridging physical hardware fabrication, closed-loop feedback control, and decentralized ROS 2 / PX4 multi-UAV swarm autonomy.
           </p>
           <div class="hero-ctas">
             <a class="btn-primary" href="#projects">EXPLORE SYSTEMS ↓</a>
@@ -770,16 +791,20 @@
           </div>
         </div>
 
-        <!-- Interactive IK Sandbox -->
-        <div class="kinematics-box">
-          <div class="kinematics-header">
-            <span>SIM // 2-DOF PLANAR IK SOLVER</span>
-            <span class="live-pill">● MOVE CURSOR TO TARGET</span>
+        <!-- Interactive Multi-UAV Swarm Sandbox -->
+        <div class="swarm-box">
+          <div class="swarm-header">
+            <span>PX4_SWARM // NED_2D</span>
+            <div class="mode-switch" role="group" aria-label="Swarm control law">
+              <button class="mode-btn active" type="button" data-swarm-mode="consensus">CONSENSUS</button>
+              <button class="mode-btn" type="button" data-swarm-mode="formation">TRIANGLE</button>
+              <button class="mode-btn" type="button" data-swarm-mode="pso">PSO</button>
+            </div>
           </div>
-          <canvas id="ikCanvas" aria-label="Interactive 2-link robotic arm inverse kinematics simulation"></canvas>
-          <div class="kinematics-footer">
-            <span id="ikTarget">EE: (0.00, 0.00)</span>
-            <span id="ikAngles">θ₁: 0.0° | θ₂: 0.0°</span>
+          <canvas id="swarmCanvas" aria-label="Interactive 3-UAV swarm consensus simulation"></canvas>
+          <div class="swarm-footer">
+            <span id="swarmTelemetry">MIN_SEP: 1.50m | ERR: 0.02m</span>
+            <span class="swarm-hint">CLICK / DRAG TO SET WAYPOINT</span>
           </div>
         </div>
       </div>
@@ -799,23 +824,23 @@
         <div class="deck">
           <div class="deck-tabs" role="tablist">
             <button class="deck-tab active" type="button" role="tab" aria-selected="true"
+              data-img="assets/drone-swarm2.gif"
+              data-hud="SWARM_CTRL // ROS 2 + PX4"
+              data-desc="Decentralized multi-UAV coordination and distributed SLAM in ROS 2 and Gazebo for autonomous exploration without a central ground station."
+              data-modal="swarm">
+              <span class="tab-id">SYS_01 // AERIAL SWARM</span>
+              <strong>Drone Swarm Simulation</strong>
+              <small>ROS 2 · PX4 · Gazebo · C++</small>
+            </button>
+
+            <button class="deck-tab" type="button" role="tab" aria-selected="false"
               data-img="assets/hexapod.gif"
               data-hud="GAIT_ENGINE // 18-DOF IK"
               data-desc="Custom 3D-printed 6-legged platform executing analytical inverse-kinematics tripod and wave gaits with 10 cm vertical step clearance."
               data-modal="hexapod">
-              <span class="tab-id">SYS_01 // LEGGED</span>
+              <span class="tab-id">SYS_02 // LEGGED</span>
               <strong>Hexapod Robot</strong>
               <small>Kinematics · SolidWorks</small>
-            </button>
-
-            <button class="deck-tab" type="button" role="tab" aria-selected="false"
-              data-img="assets/drone-swarm2.gif"
-              data-hud="SWARM_CTRL // ROS 2 + GAZEBO"
-              data-desc="Decentralized multi-UAV coordination and distributed SLAM in ROS 2 and Gazebo for autonomous exploration without a central ground station."
-              data-modal="swarm">
-              <span class="tab-id">SYS_02 // AERIAL SWARM</span>
-              <strong>Drone Swarm Simulation</strong>
-              <small>ROS 2 · Gazebo · C++</small>
             </button>
 
             <button class="deck-tab" type="button" role="tab" aria-selected="false"
@@ -831,12 +856,12 @@
 
           <div class="deck-viewport">
             <div class="deck-media">
-              <span class="deck-hud-tag" id="deckHudTag">GAIT_ENGINE // 18-DOF IK</span>
-              <img id="deckImg" src="assets/hexapod.gif" alt="Featured robotics project feed">
+              <span class="deck-hud-tag" id="deckHudTag">SWARM_CTRL // ROS 2 + PX4</span>
+              <img id="deckImg" src="assets/drone-swarm2.gif" alt="Featured robotics project feed">
             </div>
             <div class="deck-info">
-              <p id="deckDesc">Custom 3D-printed 6-legged platform executing analytical inverse-kinematics tripod and wave gaits with 10 cm vertical step clearance.</p>
-              <button class="btn-cyber" type="button" id="deckSpecBtn" data-modal="hexapod">INSPECT ARCHITECTURE →</button>
+              <p id="deckDesc">Decentralized multi-UAV coordination and distributed SLAM in ROS 2 and Gazebo for autonomous exploration without a central ground station.</p>
+              <button class="btn-cyber" type="button" id="deckSpecBtn" data-modal="swarm">INSPECT ARCHITECTURE →</button>
             </div>
           </div>
         </div>
@@ -857,6 +882,27 @@
         </div>
 
         <div class="bento-grid">
+          <article class="bento-card" data-cat="ros">
+            <div class="bento-media">
+              <video controls muted playsinline poster="assets/drone-swarm-cover.jpg">
+                <source src="assets/drone-swarm.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="bento-body">
+              <div class="bento-top">
+                <span>ROS 2 · PX4 · GAZEBO · C++</span>
+                <span>MULTI-UAV</span>
+              </div>
+              <h3>Drone Swarm Simulation in Gazebo</h3>
+              <p>Developed a decentralized ROS 2 simulation stack for multi-drone localization, consensus/PSO coordination, and cooperative environment mapping.</p>
+              <div class="telemetry-readout">ARCH: Decentralized inter-agent state sharing</div>
+              <div class="bento-links">
+                <button class="link-action" type="button" data-modal="swarm">[+] SYSTEM ARCHITECTURE</button>
+                <a class="link-action" href="https://github.com/sohamsarpotdar2001" target="_blank" rel="noreferrer">SOURCE REPO ↗</a>
+              </div>
+            </div>
+          </article>
+
           <article class="bento-card" data-cat="hardware">
             <div class="bento-media">
               <img src="assets/hexapod.png" alt="Hexapod robot CAD and hardware">
@@ -871,27 +917,6 @@
               <div class="telemetry-readout">METRIC: Climbed vertical obstacles up to 10 cm</div>
               <div class="bento-links">
                 <button class="link-action" type="button" data-modal="hexapod">[+] SYSTEM ARCHITECTURE</button>
-                <a class="link-action" href="https://github.com/sohamsarpotdar2001" target="_blank" rel="noreferrer">SOURCE REPO ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="bento-card" data-cat="ros">
-            <div class="bento-media">
-              <video controls muted playsinline poster="assets/drone-swarm-cover.jpg">
-                <source src="assets/drone-swarm.mp4" type="video/mp4">
-              </video>
-            </div>
-            <div class="bento-body">
-              <div class="bento-top">
-                <span>ROS 2 · GAZEBO · C++</span>
-                <span>MULTI-UAV</span>
-              </div>
-              <h3>Drone Swarm Simulation in Gazebo</h3>
-              <p>Developed a decentralized ROS 2 simulation stack for multi-drone localization, collision avoidance, and cooperative environment mapping.</p>
-              <div class="telemetry-readout">ARCH: Decentralized inter-agent state sharing</div>
-              <div class="bento-links">
-                <button class="link-action" type="button" data-modal="swarm">[+] SYSTEM ARCHITECTURE</button>
                 <a class="link-action" href="https://github.com/sohamsarpotdar2001" target="_blank" rel="noreferrer">SOURCE REPO ↗</a>
               </div>
             </div>
@@ -994,9 +1019,9 @@
             <div class="skill-tier">
               <span class="tier-label">AUTONOMY, SIMULATION &amp; SENSORS</span>
               <div class="chip-row">
-                <span class="chip">ROS 2</span><span class="chip">Gazebo</span>
-                <span class="chip">LiDAR</span><span class="chip">IMU</span>
-                <span class="chip">Depth Camera</span>
+                <span class="chip">ROS 2</span><span class="chip">PX4 / uXRCE-DDS</span>
+                <span class="chip">Gazebo</span><span class="chip">LiDAR</span>
+                <span class="chip">IMU</span><span class="chip">Depth Camera</span>
               </div>
             </div>
 
@@ -1004,8 +1029,8 @@
               <span class="tier-label">LANGUAGES &amp; EMBEDDED COMPUTE</span>
               <div class="chip-row">
                 <span class="chip">C++</span><span class="chip">Python</span>
-                <span class="chip">Raspberry Pi</span><span class="chip">ESP32</span>
-                <span class="chip">Arduino</span><span class="chip">Git</span>
+                <span class="chip">MATLAB</span><span class="chip">Raspberry Pi</span>
+                <span class="chip">ESP32</span><span class="chip">Arduino</span><span class="chip">Git</span>
               </div>
             </div>
 
@@ -1047,7 +1072,7 @@
             <div class="sec-kicker">// OPERATOR PROFILE</div>
             <h2 style="margin:4px 0 12px; font-size:1.6rem;">Soham Sarpotdar · VNIT ’25</h2>
             <p style="margin:0; color:var(--muted); font-size:1.02rem;">
-              Mechanical engineering graduate obsessed with making machines move intelligently. My work spans the full robotics stack—from SolidWorks CAD and custom PCB/microcontroller integration to ROS 2 multi-agent coordination and closed-loop control testing.
+              Mechanical engineering graduate focused on autonomous robotics, multi-UAV swarm control, and mechatronic systems. My work spans the full engineering stack—from SolidWorks CAD and custom microcontroller integration to ROS 2 / PX4 multi-agent coordination and closed-loop hardware testing.
             </p>
           </div>
         </div>
@@ -1096,17 +1121,27 @@
   </dialog>
 
   <script>
-    /* 1. Interactive 2-Link Planar Inverse Kinematics Canvas */
-    const canvas = document.getElementById("ikCanvas");
+    /* 1. Interactive Multi-UAV Swarm Consensus / Formation / PSO Canvas */
+    const canvas = document.getElementById("swarmCanvas");
     const ctx = canvas.getContext("2d");
-    const targetReadout = document.getElementById("ikTarget");
-    const angleReadout = document.getElementById("ikAngles");
+    const telemetryEl = document.getElementById("swarmTelemetry");
+    const modeBtns = document.querySelectorAll("[data-swarm-mode]");
 
-    let width, height, originX, originY;
-    const L1 = 92;
-    const L2 = 78;
-    let target = { x: 85, y: -55 };
-    let pointerActive = false;
+    let width = 500;
+    let height = 330;
+    let swarmMode = "consensus";
+    let userInteracted = false;
+
+    const SAFE_DIST = 62; // px (~1.5m scaled)
+    const MAX_SPEED = 2.6;
+
+    const goal = { x: 260, y: 165 };
+
+    const uavs = [
+      { id: "uav_0", x: 110, y: 95,  vx: 0, vy: 0, pbestX: 110, pbestY: 95,  bestDist: Infinity, trail: [] },
+      { id: "uav_1", x: 130, y: 245, vx: 0, vy: 0, pbestX: 130, pbestY: 245, bestDist: Infinity, trail: [] },
+      { id: "uav_2", x: 370, y: 120, vx: 0, vy: 0, pbestX: 370, pbestY: 120, bestDist: Infinity, trail: [] }
+    ];
 
     function resizeCanvas() {
       const rect = canvas.getBoundingClientRect();
@@ -1116,115 +1151,280 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       width = rect.width;
       height = rect.height;
-      originX = width * 0.42;
-      originY = height * 0.62;
+      if (!userInteracted) {
+        goal.x = width * 0.55;
+        goal.y = height * 0.5;
+      }
     }
     window.addEventListener("resize", resizeCanvas);
     resizeCanvas();
 
-    canvas.addEventListener("pointermove", (e) => {
-      const rect = canvas.getBoundingClientRect();
-      pointerActive = true;
-      target.x = e.clientX - rect.left - originX;
-      target.y = e.clientY - rect.top - originY;
-    });
-    canvas.addEventListener("pointerleave", () => { pointerActive = false; });
-
-    function solveIK(tx, ty) {
-      let dist = Math.hypot(tx, ty);
-      const maxReach = L1 + L2 - 2;
-      const minReach = Math.abs(L1 - L2) + 4;
-      if (dist > maxReach) {
-        tx = (tx / dist) * maxReach;
-        ty = (ty / dist) * maxReach;
-        dist = maxReach;
-      } else if (dist < minReach) {
-        tx = (tx / (dist || 1)) * minReach;
-        ty = (ty / (dist || 1)) * minReach;
-        dist = minReach;
-      }
-      const cosAngle2 = (dist * dist - L1 * L1 - L2 * L2) / (2 * L1 * L2);
-      const theta2 = Math.acos(Math.max(-1, Math.min(1, cosAngle2)));
-      const k1 = L1 + L2 * Math.cos(theta2);
-      const k2 = L2 * Math.sin(theta2);
-      const theta1 = Math.atan2(ty, tx) - Math.atan2(k2, k1);
-      return { theta1, theta2, clampedX: tx, clampedY: ty };
+    function resetPSO() {
+      uavs.forEach((u) => {
+        u.pbestX = u.x;
+        u.pbestY = u.y;
+        u.bestDist = Math.hypot(goal.x - u.x, goal.y - u.y);
+      });
     }
 
-    function renderIK(time) {
-      if (!pointerActive) {
-        const t = time * 0.0016;
-        target.x = 75 + Math.cos(t) * 55;
-        target.y = -45 + Math.sin(t * 1.4) * 45;
+    modeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        modeBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        swarmMode = btn.dataset.swarmMode;
+        if (swarmMode === "pso") resetPSO();
+      });
+    });
+
+    let pointerDown = false;
+    function updateGoalFromEvent(e) {
+      const rect = canvas.getBoundingClientRect();
+      userInteracted = true;
+      goal.x = Math.max(28, Math.min(width - 28, e.clientX - rect.left));
+      goal.y = Math.max(28, Math.min(height - 28, e.clientY - rect.top));
+      if (swarmMode === "pso") resetPSO();
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      pointerDown = true;
+      updateGoalFromEvent(e);
+    });
+    canvas.addEventListener("pointermove", (e) => {
+      if (pointerDown) updateGoalFromEvent(e);
+    });
+    window.addEventListener("pointerup", () => { pointerDown = false; });
+
+    function stepSwarm(time) {
+      // Gentle autonomous figure-eight waypoint patrol until user clicks
+      if (!userInteracted) {
+        const t = time * 0.00075;
+        goal.x = width * 0.5 + Math.cos(t) * (width * 0.24);
+        goal.y = height * 0.5 + Math.sin(t * 2) * (height * 0.22);
       }
 
-      ctx.clearRect(0, 0, width, height);
+      // Compute swarm centroid
+      let cx = 0, cy = 0;
+      uavs.forEach((u) => { cx += u.x; cy += u.y; });
+      cx /= uavs.length;
+      cy /= uavs.length;
 
-      // Workspace reach circle
+      // Global best for PSO
+      let gbest = uavs[0];
+      uavs.forEach((u) => {
+        const d = Math.hypot(goal.x - u.x, goal.y - u.y);
+        if (d < u.bestDist) {
+          u.bestDist = d;
+          u.pbestX = u.x;
+          u.pbestY = u.y;
+        }
+        if (u.bestDist < gbest.bestDist) gbest = u;
+      });
+
+      uavs.forEach((u, idx) => {
+        let ax = 0, ay = 0;
+
+        if (swarmMode === "consensus") {
+          // 1. Distributed Consensus: align relative positions around shared centroid + goal tracking
+          const angleOffset = (idx * (2 * Math.PI)) / uavs.length - Math.PI / 2;
+          const desiredR = 46;
+          const targetX = goal.x + Math.cos(angleOffset) * desiredR;
+          const targetY = goal.y + Math.sin(angleOffset) * desiredR;
+
+          // Goal attraction
+          ax += (targetX - u.x) * 0.025;
+          ay += (targetY - u.y) * 0.025;
+
+          // Neighbor velocity consensus damping
+          uavs.forEach((other, j) => {
+            if (idx === j) return;
+            ax += (other.vx - u.vx) * 0.08;
+            ay += (other.vy - u.vy) * 0.08;
+          });
+        } else if (swarmMode === "formation") {
+          // 2. Rigid Triangle Formation oriented along velocity/goal vector
+          const heading = Math.atan2(goal.y - cy, goal.x - cx);
+          const offsets = [
+            { r: 44, a: 0 },
+            { r: 52, a: 2.35 },
+            { r: 52, a: -2.35 }
+          ];
+          const off = offsets[idx];
+          const tx = goal.x + Math.cos(heading + off.a) * off.r;
+          const ty = goal.y + Math.sin(heading + off.a) * off.r;
+          ax += (tx - u.x) * 0.04;
+          ay += (ty - u.y) * 0.04;
+        } else if (swarmMode === "pso") {
+          // 3. Particle Swarm Optimization (Inertia + Cognitive + Social)
+          const r1 = 0.65 + 0.35 * Math.sin(time * 0.005 + idx);
+          const r2 = 0.65 + 0.35 * Math.cos(time * 0.004 + idx * 2);
+          ax += 0.022 * r1 * (u.pbestX - u.x) + 0.03 * r2 * (gbest.pbestX - u.x);
+          ay += 0.022 * r1 * (u.pbestY - u.y) + 0.03 * r2 * (gbest.pbestY - u.y);
+          // Pull toward goal if stuck
+          ax += (goal.x - u.x) * 0.012;
+          ay += (goal.y - u.y) * 0.012;
+        }
+
+        // Pairwise Collision Avoidance Repulsion (Potential Field)
+        uavs.forEach((other, j) => {
+          if (idx === j) return;
+          const dx = u.x - other.x;
+          const dy = u.y - other.y;
+          const dist = Math.hypot(dx, dy) || 0.01;
+          if (dist < SAFE_DIST) {
+            const repulse = ((SAFE_DIST - dist) / SAFE_DIST) * 0.42;
+            ax += (dx / dist) * repulse;
+            ay += (dy / dist) * repulse;
+          }
+        });
+
+        // Velocity integration + damping
+        u.vx = (u.vx + ax) * 0.86;
+        u.vy = (u.vy + ay) * 0.86;
+
+        const speed = Math.hypot(u.vx, u.vy);
+        if (speed > MAX_SPEED) {
+          u.vx = (u.vx / speed) * MAX_SPEED;
+          u.vy = (u.vy / speed) * MAX_SPEED;
+        }
+
+        u.x += u.vx;
+        u.y += u.vy;
+
+        // Keep inside arena bounds
+        u.x = Math.max(22, Math.min(width - 22, u.x));
+        u.y = Math.max(22, Math.min(height - 22, u.y));
+
+        // Record trajectory trail
+        u.trail.push({ x: u.x, y: u.y });
+        if (u.trail.length > 26) u.trail.shift();
+      });
+    }
+
+    function drawDrone(u, color) {
+      // Trajectory trail
+      if (u.trail.length > 1) {
+        ctx.beginPath();
+        ctx.moveTo(u.trail[0].x, u.trail[0].y);
+        for (let i = 1; i < u.trail.length; i++) {
+          ctx.lineTo(u.trail[i].x, u.trail[i].y);
+        }
+        ctx.strokeStyle = "rgba(0, 229, 255, 0.22)";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      }
+
+      // Safety separation ring
       ctx.beginPath();
-      ctx.arc(originX, originY, L1 + L2, 0, Math.PI * 2);
+      ctx.arc(u.x, u.y, SAFE_DIST * 0.5, 0, Math.PI * 2);
       ctx.strokeStyle = "rgba(0, 229, 255, 0.14)";
-      ctx.setLineDash([5, 5]);
+      ctx.setLineDash([3, 3]);
       ctx.lineWidth = 1;
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // Coordinate axes
-      ctx.strokeStyle = "rgba(127, 149, 171, 0.18)";
+      // Velocity vector arrow
       ctx.beginPath();
-      ctx.moveTo(originX - 180, originY);
-      ctx.lineTo(originX + 180, originY);
-      ctx.moveTo(originX, originY - 140);
-      ctx.lineTo(originX, originY + 90);
+      ctx.moveTo(u.x, u.y);
+      ctx.lineTo(u.x + u.vx * 11, u.y + u.vy * 11);
+      ctx.strokeStyle = "#ff9d00";
+      ctx.lineWidth = 1.6;
       ctx.stroke();
 
-      const { theta1, theta2, clampedX, clampedY } = solveIK(target.x, target.y);
-      const jointX = originX + L1 * Math.cos(theta1);
-      const jointY = originY + L1 * Math.sin(theta1);
-      const endX = jointX + L2 * Math.cos(theta1 + theta2);
-      const endY = jointY + L2 * Math.sin(theta1 + theta2);
-
-      // Link 1
+      // Quadrotor X-frame arms
+      const angle = Math.atan2(u.vy, u.vx);
+      ctx.save();
+      ctx.translate(u.x, u.y);
+      ctx.rotate(angle + Math.PI / 4);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(originX, originY);
-      ctx.lineTo(jointX, jointY);
-      ctx.strokeStyle = "#00e5ff";
-      ctx.lineWidth = 6;
-      ctx.lineCap = "round";
+      ctx.moveTo(-9, 0); ctx.lineTo(9, 0);
+      ctx.moveTo(0, -9); ctx.lineTo(0, 9);
       ctx.stroke();
 
-      // Link 2
-      ctx.beginPath();
-      ctx.moveTo(jointX, jointY);
-      ctx.lineTo(endX, endY);
-      ctx.strokeStyle = "#7ceeff";
-      ctx.lineWidth = 4;
-      ctx.stroke();
-
-      // Base & Elbow Joints
-      [ [originX, originY, 7, "#ff9d00"], [jointX, jointY, 5, "#070b0f"] ].forEach(([x, y, r, fill]) => {
+      // 4 Rotor discs
+      [[-8, 0], [8, 0], [0, -8], [0, 8]].forEach(([rx, ry]) => {
         ctx.beginPath();
-        ctx.arc(x, y, r, 0, Math.PI * 2);
-        ctx.fillStyle = fill;
+        ctx.arc(rx, ry, 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = "#070b0f";
         ctx.fill();
-        ctx.strokeStyle = "#00e5ff";
-        ctx.lineWidth = 2;
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.2;
         ctx.stroke();
       });
+      ctx.restore();
 
-      // Target Reticle
+      // Agent ID label
+      ctx.fillStyle = "#e6eef5";
+      ctx.font = "10px 'JetBrains Mono', monospace";
+      ctx.fillText(u.id, u.x + 12, u.y - 10);
+    }
+
+    function renderSwarm(time) {
+      stepSwarm(time);
+      ctx.clearRect(0, 0, width, height);
+
+      // Subtle NED coordinate grid inside canvas
+      ctx.strokeStyle = "rgba(30, 45, 61, 0.45)";
+      ctx.lineWidth = 1;
+      for (let x = 0; x < width; x += 40) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke();
+      }
+      for (let y = 0; y < height; y += 40) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke();
+      }
+
+      // Draw inter-agent communication mesh links
+      let minSepPx = Infinity;
+      for (let i = 0; i < uavs.length; i++) {
+        for (let j = i + 1; j < uavs.length; j++) {
+          const d = Math.hypot(uavs[i].x - uavs[j].x, uavs[i].y - uavs[j].y);
+          if (d < minSepPx) minSepPx = d;
+
+          ctx.beginPath();
+          ctx.moveTo(uavs[i].x, uavs[i].y);
+          ctx.lineTo(uavs[j].x, uavs[j].y);
+          ctx.strokeStyle = d < SAFE_DIST ? "rgba(255, 157, 0, 0.7)" : "rgba(0, 229, 255, 0.28)";
+          ctx.setLineDash([4, 4]);
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+      }
+
+      // Draw Target Waypoint Reticle
       ctx.beginPath();
-      ctx.arc(endX, endY, 8, 0, Math.PI * 2);
+      ctx.arc(goal.x, goal.y, 11, 0, Math.PI * 2);
       ctx.strokeStyle = "#ff9d00";
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
-      targetReadout.textContent = `EE: (${(clampedX / 100).toFixed(2)}m, ${(-clampedY / 100).toFixed(2)}m)`;
-      angleReadout.textContent = `θ₁: ${(theta1 * 180 / Math.PI).toFixed(1)}° | θ₂: ${(theta2 * 180 / Math.PI).toFixed(1)}°`;
+      ctx.beginPath();
+      ctx.moveTo(goal.x - 16, goal.y); ctx.lineTo(goal.x + 16, goal.y);
+      ctx.moveTo(goal.x, goal.y - 16); ctx.lineTo(goal.x, goal.y + 16);
+      ctx.strokeStyle = "rgba(255, 157, 0, 0.55)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
 
-      requestAnimationFrame(renderIK);
+      ctx.fillStyle = "#ff9d00";
+      ctx.font = "10px 'JetBrains Mono', monospace";
+      ctx.fillText("GOAL_NED", goal.x + 14, goal.y + 14);
+
+      // Draw UAVs
+      const colors = ["#00e5ff", "#7ceeff", "#00e676"];
+      uavs.forEach((u, idx) => drawDrone(u, colors[idx % colors.length]));
+
+      // Compute centroid convergence error
+      const cx = uavs.reduce((s, u) => s + u.x, 0) / uavs.length;
+      const cy = uavs.reduce((s, u) => s + u.y, 0) / uavs.length;
+      const convErr = (Math.hypot(goal.x - cx, goal.y - cy) / 40).toFixed(2);
+      const minSepMeters = (minSepPx / 40).toFixed(2);
+
+      telemetryEl.textContent = `MIN_SEP: ${minSepMeters}m | ERR: ${convErr}m`;
+
+      requestAnimationFrame(renderSwarm);
     }
-    requestAnimationFrame(renderIK);
+    requestAnimationFrame(renderSwarm);
 
     /* 2. Featured Hardware Telemetry Deck */
     const tabs = document.querySelectorAll(".deck-tab");
@@ -1266,19 +1466,19 @@
 
     /* 4. Architecture Modal */
     const specs = {
+      swarm: {
+        kicker: "SYS_01 // MULTI-AGENT ROS 2 & PX4",
+        title: "Decentralized Drone Swarm Simulation",
+        challenge: "Centralized swarm architectures create single points of failure and communication bottlenecks across multi-UAV teams.",
+        system: "Built isolated, namespaced ROS 2 C++ nodes interfacing with PX4 via uXRCE-DDS in Gazebo, supporting consensus, rigid formation, and PSO coordination in NED coordinates.",
+        result: "Validated collision-free multi-UAV waypoint convergence and decentralized map exploration without a central ground coordinator."
+      },
       hexapod: {
-        kicker: "SYS_01 // LEGGED ROBOTICS",
+        kicker: "SYS_02 // LEGGED ROBOTICS",
         title: "Design & Fabrication of Hexapod Robot",
         challenge: "Wheeled mobile platforms fail on discontinuous terrain and high vertical step obstacles.",
         system: "Designed an 18-DOF (3-DOF per leg) chassis in SolidWorks and fabricated lightweight structural links via 3D printing. Derived analytical inverse kinematics for coxa, femur, and tibia joint angles.",
         result: "Implemented smooth tripod and wave gait state machines capable of climbing vertical obstacles up to 10 cm."
-      },
-      swarm: {
-        kicker: "SYS_02 // MULTI-AGENT ROS 2",
-        title: "Decentralized Drone Swarm Simulation",
-        challenge: "Centralized swarm architectures create single points of failure and wireless bottlenecks.",
-        system: "Built isolated, namespaced ROS 2 UAV nodes in Gazebo with distributed inter-agent relative localization, collision avoidance, and cooperative exploration.",
-        result: "Demonstrated autonomous multi-UAV area coverage and decentralized map merging in simulation."
       },
       aerial: {
         kicker: "SYS_03 // HETEROGENEOUS TEAMING",
