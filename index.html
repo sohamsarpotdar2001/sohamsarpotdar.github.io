@@ -9,19 +9,22 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+  <!-- Three.js & OrbitControls via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
   <style>
     :root {
-      --bg: #070b0f;
-      --bg-panel: #0d131a;
-      --bg-card: #111922;
-      --border: #1e2d3d;
-      --border-bright: #2e4863;
+      --bg: #060a0e;
+      --bg-panel: #0c1219;
+      --bg-card: #101821;
+      --border: #1d2c3b;
+      --border-bright: #2c465f;
       --text: #e6eef5;
-      --muted: #7f95ab;
+      --muted: #8298ae;
       --cyan: #00e5ff;
-      --cyan-dim: rgba(0, 229, 255, 0.12);
+      --cyan-dim: rgba(0, 229, 255, 0.14);
       --amber: #ff9d00;
-      --amber-dim: rgba(255, 157, 0, 0.14);
       --green: #00e676;
       --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, monospace;
@@ -38,11 +41,9 @@
       line-height: 1.6;
       overflow-x: hidden;
       background-image:
-        radial-gradient(circle at 15% 15%, rgba(0, 229, 255, 0.06), transparent 40%),
-        radial-gradient(circle at 85% 60%, rgba(255, 157, 0, 0.04), transparent 45%),
-        linear-gradient(to right, rgba(30, 45, 61, 0.25) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(30, 45, 61, 0.25) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+        linear-gradient(to right, rgba(30, 45, 61, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 45, 61, 0.22) 1px, transparent 1px);
+      background-size: 44px 44px;
     }
 
     a { color: inherit; text-decoration: none; }
@@ -54,7 +55,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(7, 11, 15, 0.85);
+      background: rgba(6, 10, 14, 0.84);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
@@ -95,10 +96,7 @@
       font-family: var(--font-mono);
       font-size: 0.8rem;
     }
-    nav a {
-      color: var(--muted);
-      transition: color 0.2s;
-    }
+    nav a { color: var(--muted); transition: color 0.2s; }
     nav a:hover { color: var(--cyan); }
     nav a span { color: var(--cyan); opacity: 0.7; }
 
@@ -125,24 +123,96 @@
       box-shadow: 0 0 20px rgba(0, 229, 255, 0.35);
     }
 
-    /* Interactive Split Hero with Live Multi-UAV Swarm Canvas */
-    .hero {
+    /* Full-Width 3D Hero Stage */
+    .hero-3d {
       position: relative;
-      padding: 54px 0 48px;
-      border-bottom: 1px solid var(--border);
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      height: clamp(540px, 78vh, 780px);
+      background: radial-gradient(circle at 60% 45%, #0e1a26 0%, #05080c 85%);
+      border-bottom: 1px solid var(--border-bright);
+      overflow: hidden;
     }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 32px;
+
+    #swarm3d {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+    }
+
+    /* Vignette edge gradient so left hero copy stays ultra-crisp */
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(6, 10, 14, 0.9) 0%, rgba(6, 10, 14, 0.55) 36%, rgba(6, 10, 14, 0.08) 70%, rgba(6, 10, 14, 0.35) 100%),
+        linear-gradient(0deg, rgba(6, 10, 14, 0.75) 0%, transparent 22%);
+      z-index: 2;
+    }
+
+    /* Floating Top-Right 3D Control Console */
+    .hud-controls {
+      position: absolute;
+      top: 22px;
+      right: max(20px, calc((100vw - 1180px) / 2));
+      z-index: 5;
+      display: flex;
       align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      background: rgba(10, 16, 23, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-bright);
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+    .hud-controls .label { color: var(--muted); }
+    .mode-switch { display: flex; gap: 4px; }
+    .mode-btn {
+      padding: 4px 10px;
+      background: #111922;
+      border: 1px solid var(--border-bright);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .mode-btn:hover { color: var(--text); border-color: var(--cyan); }
+    .mode-btn.active {
+      background: var(--cyan-dim);
+      border-color: var(--cyan);
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    /* Hero Content Overlay (Pointer-events pass through except buttons) */
+    .hero-overlay {
+      position: relative;
+      z-index: 4;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .hero-copy {
+      max-width: 540px;
+      pointer-events: auto;
     }
     .terminal-tag {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       padding: 5px 12px;
-      background: var(--bg-panel);
+      background: rgba(12, 18, 25, 0.85);
       border: 1px solid var(--border-bright);
       border-radius: 4px;
       font-family: var(--font-mono);
@@ -150,23 +220,23 @@
       color: var(--cyan);
       margin-bottom: 18px;
     }
-    .hero h1 {
+    .hero-copy h1 {
       margin: 0;
-      font-size: clamp(2.35rem, 4.8vw, 4rem);
+      font-size: clamp(2.4rem, 4.8vw, 4.1rem);
       font-weight: 700;
       line-height: 1.04;
       letter-spacing: -0.04em;
+      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.75);
     }
-    .hero h1 .accent-text {
-      background: linear-gradient(90deg, var(--cyan), #7ceeff);
+    .hero-copy h1 .accent-text {
+      background: linear-gradient(90deg, var(--cyan), #8cf3ff);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
     .hero-lead {
       margin: 18px 0 26px;
-      color: var(--muted);
+      color: #b4c4d4;
       font-size: 1.06rem;
-      max-width: 540px;
     }
     .hero-ctas {
       display: flex;
@@ -188,14 +258,15 @@
     }
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(0, 229, 255, 0.3);
+      box-shadow: 0 8px 24px rgba(0, 229, 255, 0.35);
     }
     .btn-ghost {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       padding: 12px 20px;
-      background: var(--bg-panel);
+      background: rgba(12, 18, 25, 0.82);
+      backdrop-filter: blur(8px);
       border: 1px solid var(--border-bright);
       color: var(--text);
       font-family: var(--font-mono);
@@ -208,70 +279,30 @@
       color: var(--cyan);
     }
 
-    /* Multi-UAV Swarm Sandbox Card */
-    .swarm-box {
-      position: relative;
-      background: var(--bg-panel);
-      border: 1px solid var(--border-bright);
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-    }
-    .swarm-header {
+    /* Bottom Telemetry Bar across Full Width */
+    .hud-bottom-bar {
+      position: absolute;
+      bottom: 18px;
+      left: max(20px, calc((100vw - 1180px) / 2));
+      right: max(20px, calc((100vw - 1180px) / 2));
+      z-index: 5;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
-      padding: 10px 14px;
-      background: #0a0f14;
-      border-bottom: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
-    .mode-switch {
-      display: flex;
-      gap: 4px;
-    }
-    .mode-btn {
-      padding: 3px 8px;
-      background: #111922;
+      gap: 10px;
+      padding: 9px 16px;
+      background: rgba(10, 16, 23, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--border-bright);
-      color: var(--muted);
+      border-radius: 6px;
       font-family: var(--font-mono);
-      font-size: 0.68rem;
-      border-radius: 3px;
-      cursor: pointer;
-      transition: all 0.15s ease;
+      font-size: 0.74rem;
+      pointer-events: none;
     }
-    .mode-btn:hover { color: var(--text); border-color: var(--cyan); }
-    .mode-btn.active {
-      background: var(--cyan-dim);
-      border-color: var(--cyan);
-      color: var(--cyan);
-      font-weight: 700;
-    }
-    #swarmCanvas {
-      display: block;
-      width: 100%;
-      height: 330px;
-      cursor: crosshair;
-    }
-    .swarm-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 9px 14px;
-      background: #0a0f14;
-      border-top: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 0.71rem;
-      color: var(--cyan);
-    }
-    .swarm-hint { color: var(--amber); }
+    .hud-metrics { color: var(--cyan); display: flex; gap: 18px; flex-wrap: wrap; }
+    .hud-instructions { color: var(--amber); }
 
     /* Section Headings */
     section { padding: 76px 0; }
@@ -348,16 +379,8 @@
       display: block;
       margin-bottom: 4px;
     }
-    .deck-tab strong {
-      display: block;
-      font-size: 1.02rem;
-      margin-bottom: 4px;
-    }
-    .deck-tab small {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--muted);
-    }
+    .deck-tab strong { display: block; font-size: 1.02rem; margin-bottom: 4px; }
+    .deck-tab small { font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); }
 
     .deck-viewport {
       position: relative;
@@ -408,19 +431,10 @@
       border-top: 1px solid var(--border);
       flex: 1;
     }
-    .deck-info p {
-      margin: 0;
-      color: var(--muted);
-      max-width: 560px;
-      font-size: 0.95rem;
-    }
+    .deck-info p { margin: 0; color: var(--muted); max-width: 560px; font-size: 0.95rem; }
 
     /* Bento Grid for All Projects */
-    .filter-group {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .filter-group { display: flex; gap: 8px; flex-wrap: wrap; }
     .f-btn {
       padding: 6px 13px;
       background: var(--bg-panel);
@@ -487,16 +501,8 @@
       font-size: 0.74rem;
       color: var(--amber);
     }
-    .bento-body h3 {
-      margin: 0 0 10px;
-      font-size: 1.22rem;
-      letter-spacing: -0.02em;
-    }
-    .bento-body p {
-      margin: 0 0 16px;
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
+    .bento-body h3 { margin: 0 0 10px; font-size: 1.22rem; letter-spacing: -0.02em; }
+    .bento-body p { margin: 0 0 16px; color: var(--muted); font-size: 0.94rem; }
     .telemetry-readout {
       margin-top: auto;
       padding: 10px 12px;
@@ -533,10 +539,7 @@
     .link-action:hover { text-decoration: underline; }
 
     /* Experience Execution Logs */
-    .log-list {
-      display: grid;
-      gap: 16px;
-    }
+    .log-list { display: grid; gap: 16px; }
     .log-entry {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -559,12 +562,7 @@
       display: inline-block;
     }
     .log-entry h3 { margin: 0 0 4px; font-size: 1.12rem; }
-    .log-org {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--amber);
-      margin-bottom: 10px;
-    }
+    .log-org { font-family: var(--font-mono); font-size: 0.8rem; color: var(--amber); margin-bottom: 10px; }
     .log-entry p { margin: 0; color: var(--muted); font-size: 0.95rem; }
 
     /* Skills Matrix */
@@ -630,12 +628,7 @@
       aspect-ratio: 1 / 1.1;
       background: #0a1017;
     }
-    .avatar-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .avatar-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .terminal-contact {
       background: #090e14;
@@ -675,12 +668,7 @@
     }
     .term-body h2 { margin: 0 0 8px; font-size: 1.75rem; }
     .term-body p { margin: 0; color: var(--muted); max-width: 520px; }
-
-    .term-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
+    .term-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
     /* Architecture Modal */
     dialog.arch-modal {
@@ -740,15 +728,18 @@
     }
 
     @media (max-width: 900px) {
-      .hero-grid, .deck, .matrix-grid { grid-template-columns: 1fr; }
+      .deck, .matrix-grid { grid-template-columns: 1fr; }
       .deck-tabs { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--border); }
       .deck-tab { min-width: 220px; border-bottom: 0; border-right: 1px solid var(--border); }
       .log-entry { grid-template-columns: 1fr; gap: 10px; }
+      .hero-3d { height: 620px; }
+      .hero-overlay { justify-content: flex-end; padding-bottom: 84px; }
     }
     @media (max-width: 680px) {
       nav a:not(.btn-cyber) { display: none; }
       .bento-grid, .about-card { grid-template-columns: 1fr; }
       .avatar-frame { max-width: 200px; }
+      .hud-controls { left: 16px; right: auto; }
     }
   </style>
 </head>
@@ -772,10 +763,24 @@
   </header>
 
   <main>
-    <!-- Hero with Live Multi-UAV Swarm Consensus Simulator -->
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
+    <!-- Full-Screen-Width 3D Multi-UAV Swarm Hero -->
+    <section class="hero-3d" aria-label="Interactive 3D Multi-UAV Swarm Simulation">
+      <canvas id="swarm3d"></canvas>
+      <div class="hero-vignette"></div>
+
+      <!-- Top-Right Floating Control Law Switcher -->
+      <div class="hud-controls">
+        <span class="label">PX4_SWARM_3D //</span>
+        <div class="mode-switch" role="group" aria-label="Swarm control law">
+          <button class="mode-btn active" type="button" data-swarm-mode="consensus">CONSENSUS</button>
+          <button class="mode-btn" type="button" data-swarm-mode="formation">TRIANGLE</button>
+          <button class="mode-btn" type="button" data-swarm-mode="pso">PSO</button>
+        </div>
+      </div>
+
+      <!-- Left Hero Content Overlay -->
+      <div class="wrap hero-overlay">
+        <div class="hero-copy">
           <div class="terminal-tag">
             <span>●</span> VNIT ’25 · AUTONOMOUS &amp; MULTI-UAV SYSTEMS
           </div>
@@ -790,22 +795,17 @@
             <a class="btn-ghost" href="https://github.com/sohamsarpotdar2001" target="_blank" rel="noreferrer">GITHUB // SOHAMSARPOTDAR2001 ↗</a>
           </div>
         </div>
+      </div>
 
-        <!-- Interactive Multi-UAV Swarm Sandbox -->
-        <div class="swarm-box">
-          <div class="swarm-header">
-            <span>PX4_SWARM // NED_2D</span>
-            <div class="mode-switch" role="group" aria-label="Swarm control law">
-              <button class="mode-btn active" type="button" data-swarm-mode="consensus">CONSENSUS</button>
-              <button class="mode-btn" type="button" data-swarm-mode="formation">TRIANGLE</button>
-              <button class="mode-btn" type="button" data-swarm-mode="pso">PSO</button>
-            </div>
-          </div>
-          <canvas id="swarmCanvas" aria-label="Interactive 3-UAV swarm consensus simulation"></canvas>
-          <div class="swarm-footer">
-            <span id="swarmTelemetry">MIN_SEP: 1.50m | ERR: 0.02m</span>
-            <span class="swarm-hint">CLICK / DRAG TO SET WAYPOINT</span>
-          </div>
+      <!-- Bottom Full-Width Telemetry Bar -->
+      <div class="hud-bottom-bar">
+        <div class="hud-metrics">
+          <span id="hudSep">MIN_SEP: 2.40m</span>
+          <span id="hudErr">CONV_ERR: 0.05m</span>
+          <span id="hudGoal">GOAL_NED: (2.0, 0.0, -2.5)</span>
+        </div>
+        <div class="hud-instructions">
+          LEFT-CLICK: SET 3D WAYPOINT · RIGHT-DRAG: ORBIT CAMERA · SCROLL: ZOOM
         </div>
       </div>
     </section>
@@ -1121,312 +1121,453 @@
   </dialog>
 
   <script>
-    /* 1. Interactive Multi-UAV Swarm Consensus / Formation / PSO Canvas */
-    const canvas = document.getElementById("swarmCanvas");
-    const ctx = canvas.getContext("2d");
-    const telemetryEl = document.getElementById("swarmTelemetry");
-    const modeBtns = document.querySelectorAll("[data-swarm-mode]");
+    /* =====================================================================
+       1. FULL-WIDTH 3D MULTI-UAV SWARM SIMULATOR (THREE.JS)
+       ===================================================================== */
+    (function initSwarm3D() {
+      const container = document.querySelector(".hero-3d");
+      const canvas = document.getElementById("swarm3d");
+      const hudSep = document.getElementById("hudSep");
+      const hudErr = document.getElementById("hudErr");
+      const hudGoal = document.getElementById("hudGoal");
+      const modeBtns = document.querySelectorAll("[data-swarm-mode]");
 
-    let width = 500;
-    let height = 330;
-    let swarmMode = "consensus";
-    let userInteracted = false;
+      if (!window.THREE) return;
 
-    const SAFE_DIST = 62; // px (~1.5m scaled)
-    const MAX_SPEED = 2.6;
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x060a0e, 0.022);
 
-    const goal = { x: 260, y: 165 };
+      const camera = new THREE.PerspectiveCamera(
+        46,
+        container.clientWidth / container.clientHeight,
+        0.1,
+        150
+      );
+      // Offset camera slightly to the right so the swarm frames cleanly beside the left hero text
+      camera.position.set(2.5, 11.5, 16.5);
 
-    const uavs = [
-      { id: "uav_0", x: 110, y: 95,  vx: 0, vy: 0, pbestX: 110, pbestY: 95,  bestDist: Infinity, trail: [] },
-      { id: "uav_1", x: 130, y: 245, vx: 0, vy: 0, pbestX: 130, pbestY: 245, bestDist: Infinity, trail: [] },
-      { id: "uav_2", x: 370, y: 120, vx: 0, vy: 0, pbestX: 370, pbestY: 120, bestDist: Infinity, trail: [] }
-    ];
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(container.clientWidth, container.clientHeight);
 
-    function resizeCanvas() {
-      const rect = canvas.getBoundingClientRect();
-      const dpr = window.devicePixelRatio || 1;
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      width = rect.width;
-      height = rect.height;
-      if (!userInteracted) {
-        goal.x = width * 0.55;
-        goal.y = height * 0.5;
-      }
-    }
-    window.addEventListener("resize", resizeCanvas);
-    resizeCanvas();
+      // OrbitControls: Right-drag orbits, Scroll zooms, Left-click reserved for setting 3D waypoints
+      const controls = new THREE.OrbitControls(camera, canvas);
+      controls.target.set(-1.8, 1.5, 0);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.06;
+      controls.maxPolarAngle = Math.PI / 2 - 0.06;
+      controls.minDistance = 7;
+      controls.maxDistance = 34;
+      controls.mouseButtons = {
+        LEFT: null,
+        MIDDLE: THREE.MOUSE.DOLLY,
+        RIGHT: THREE.MOUSE.ROTATE
+      };
 
-    function resetPSO() {
-      uavs.forEach((u) => {
-        u.pbestX = u.x;
-        u.pbestY = u.y;
-        u.bestDist = Math.hypot(goal.x - u.x, goal.y - u.y);
-      });
-    }
+      // Lighting
+      const ambientLight = new THREE.AmbientLight(0x88b4d8, 0.75);
+      scene.add(ambientLight);
+      const dirLight = new THREE.DirectionalLight(0x00e5ff, 1.1);
+      dirLight.position.set(10, 20, 10);
+      scene.add(dirLight);
 
-    modeBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        modeBtns.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        swarmMode = btn.dataset.swarmMode;
-        if (swarmMode === "pso") resetPSO();
-      });
-    });
+      // 3D NED Ground Reference Grid
+      const gridHelper = new THREE.GridHelper(48, 32, 0x1f3a52, 0x11202e);
+      scene.add(gridHelper);
 
-    let pointerDown = false;
-    function updateGoalFromEvent(e) {
-      const rect = canvas.getBoundingClientRect();
-      userInteracted = true;
-      goal.x = Math.max(28, Math.min(width - 28, e.clientX - rect.left));
-      goal.y = Math.max(28, Math.min(height - 28, e.clientY - rect.top));
-      if (swarmMode === "pso") resetPSO();
-    }
+      // Invisible ground plane for raycasting clicks
+      const groundPlane = new THREE.Mesh(
+        new THREE.PlaneGeometry(60, 60),
+        new THREE.MeshBasicMaterial({ visible: false })
+      );
+      groundPlane.rotation.x = -Math.PI / 2;
+      scene.add(groundPlane);
 
-    canvas.addEventListener("pointerdown", (e) => {
-      pointerDown = true;
-      updateGoalFromEvent(e);
-    });
-    canvas.addEventListener("pointermove", (e) => {
-      if (pointerDown) updateGoalFromEvent(e);
-    });
-    window.addEventListener("pointerup", () => { pointerDown = false; });
+      // Target Waypoint Beacon (3D Ring + Vertical Laser Pillar)
+      const goalGroup = new THREE.Group();
+      const goalRing = new THREE.Mesh(
+        new THREE.RingGeometry(0.45, 0.62, 32),
+        new THREE.MeshBasicMaterial({ color: 0xff9d00, side: THREE.DoubleSide })
+      );
+      goalRing.rotation.x = -Math.PI / 2;
+      goalRing.position.y = 0.03;
 
-    function stepSwarm(time) {
-      // Gentle autonomous figure-eight waypoint patrol until user clicks
-      if (!userInteracted) {
-        const t = time * 0.00075;
-        goal.x = width * 0.5 + Math.cos(t) * (width * 0.24);
-        goal.y = height * 0.5 + Math.sin(t * 2) * (height * 0.22);
-      }
+      const goalBeacon = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.03, 0.03, 3.2, 12),
+        new THREE.MeshBasicMaterial({ color: 0xff9d00, transparent: true, opacity: 0.45 })
+      );
+      goalBeacon.position.y = 1.6;
 
-      // Compute swarm centroid
-      let cx = 0, cy = 0;
-      uavs.forEach((u) => { cx += u.x; cy += u.y; });
-      cx /= uavs.length;
-      cy /= uavs.length;
+      const goalSphere = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.22, 0),
+        new THREE.MeshBasicMaterial({ color: 0xff9d00, wireframe: true })
+      );
+      goalSphere.position.y = 3.2;
 
-      // Global best for PSO
-      let gbest = uavs[0];
-      uavs.forEach((u) => {
-        const d = Math.hypot(goal.x - u.x, goal.y - u.y);
-        if (d < u.bestDist) {
-          u.bestDist = d;
-          u.pbestX = u.x;
-          u.pbestY = u.y;
-        }
-        if (u.bestDist < gbest.bestDist) gbest = u;
-      });
+      goalGroup.add(goalRing, goalBeacon, goalSphere);
+      scene.add(goalGroup);
 
-      uavs.forEach((u, idx) => {
-        let ax = 0, ay = 0;
+      // Build 3D Quadrotor Mesh Factory
+      function createQuadrotorMesh(accentHex) {
+        const group = new THREE.Group();
 
-        if (swarmMode === "consensus") {
-          // 1. Distributed Consensus: align relative positions around shared centroid + goal tracking
-          const angleOffset = (idx * (2 * Math.PI)) / uavs.length - Math.PI / 2;
-          const desiredR = 46;
-          const targetX = goal.x + Math.cos(angleOffset) * desiredR;
-          const targetY = goal.y + Math.sin(angleOffset) * desiredR;
+        // Central carbon-fiber fuselage
+        const body = new THREE.Mesh(
+          new THREE.BoxGeometry(0.55, 0.16, 0.55),
+          new THREE.MeshStandardMaterial({ color: 0x182430, metalness: 0.6, roughness: 0.3 })
+        );
+        group.add(body);
 
-          // Goal attraction
-          ax += (targetX - u.x) * 0.025;
-          ay += (targetY - u.y) * 0.025;
+        // Glowing forward nose LED
+        const nose = new THREE.Mesh(
+          new THREE.BoxGeometry(0.22, 0.08, 0.08),
+          new THREE.MeshBasicMaterial({ color: 0xff9d00 })
+        );
+        nose.position.set(0, 0.02, 0.29);
+        group.add(nose);
 
-          // Neighbor velocity consensus damping
-          uavs.forEach((other, j) => {
-            if (idx === j) return;
-            ax += (other.vx - u.vx) * 0.08;
-            ay += (other.vy - u.vy) * 0.08;
-          });
-        } else if (swarmMode === "formation") {
-          // 2. Rigid Triangle Formation oriented along velocity/goal vector
-          const heading = Math.atan2(goal.y - cy, goal.x - cx);
-          const offsets = [
-            { r: 44, a: 0 },
-            { r: 52, a: 2.35 },
-            { r: 52, a: -2.35 }
-          ];
-          const off = offsets[idx];
-          const tx = goal.x + Math.cos(heading + off.a) * off.r;
-          const ty = goal.y + Math.sin(heading + off.a) * off.r;
-          ax += (tx - u.x) * 0.04;
-          ay += (ty - u.y) * 0.04;
-        } else if (swarmMode === "pso") {
-          // 3. Particle Swarm Optimization (Inertia + Cognitive + Social)
-          const r1 = 0.65 + 0.35 * Math.sin(time * 0.005 + idx);
-          const r2 = 0.65 + 0.35 * Math.cos(time * 0.004 + idx * 2);
-          ax += 0.022 * r1 * (u.pbestX - u.x) + 0.03 * r2 * (gbest.pbestX - u.x);
-          ay += 0.022 * r1 * (u.pbestY - u.y) + 0.03 * r2 * (gbest.pbestY - u.y);
-          // Pull toward goal if stuck
-          ax += (goal.x - u.x) * 0.012;
-          ay += (goal.y - u.y) * 0.012;
-        }
-
-        // Pairwise Collision Avoidance Repulsion (Potential Field)
-        uavs.forEach((other, j) => {
-          if (idx === j) return;
-          const dx = u.x - other.x;
-          const dy = u.y - other.y;
-          const dist = Math.hypot(dx, dy) || 0.01;
-          if (dist < SAFE_DIST) {
-            const repulse = ((SAFE_DIST - dist) / SAFE_DIST) * 0.42;
-            ax += (dx / dist) * repulse;
-            ay += (dy / dist) * repulse;
-          }
+        // X-frame arms & 4 spinning rotor discs
+        const armMat = new THREE.MeshStandardMaterial({ color: 0x3b536b, metalness: 0.5 });
+        const rotorMat = new THREE.MeshBasicMaterial({
+          color: accentHex,
+          transparent: true,
+          opacity: 0.42,
+          side: THREE.DoubleSide
         });
 
-        // Velocity integration + damping
-        u.vx = (u.vx + ax) * 0.86;
-        u.vy = (u.vy + ay) * 0.86;
+        const armAngles = [Math.PI / 4, -Math.PI / 4, (3 * Math.PI) / 4, (-3 * Math.PI) / 4];
+        const rotors = [];
 
-        const speed = Math.hypot(u.vx, u.vy);
-        if (speed > MAX_SPEED) {
-          u.vx = (u.vx / speed) * MAX_SPEED;
-          u.vy = (u.vy / speed) * MAX_SPEED;
+        armAngles.forEach((ang) => {
+          const arm = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.05, 0.07), armMat);
+          arm.rotation.y = ang;
+          arm.position.set(Math.cos(ang) * 0.32, 0.02, Math.sin(ang) * 0.32);
+          group.add(arm);
+
+          const rotor = new THREE.Mesh(new THREE.RingGeometry(0.08, 0.32, 20), rotorMat);
+          rotor.rotation.x = -Math.PI / 2;
+          rotor.position.set(Math.cos(ang) * 0.64, 0.08, Math.sin(ang) * 0.64);
+          group.add(rotor);
+          rotors.push(rotor);
+        });
+
+        // Safety separation halo around drone
+        const halo = new THREE.Mesh(
+          new THREE.RingGeometry(1.15, 1.2, 32),
+          new THREE.MeshBasicMaterial({
+            color: accentHex,
+            transparent: true,
+            opacity: 0.25,
+            side: THREE.DoubleSide
+          })
+        );
+        halo.rotation.x = -Math.PI / 2;
+        group.add(halo);
+
+        group.userData.rotors = rotors;
+        return group;
+      }
+
+      // Initialize 3 UAV Agents (uav_0, uav_1, uav_2)
+      const droneConfigs = [
+        { id: "uav_0", color: 0x00e5ff, pos: new THREE.Vector3(-2.0, 2.8, -3.5), altOffset: 0.2 },
+        { id: "uav_1", color: 0x7ceeff, pos: new THREE.Vector3(4.5, 3.4, -2.5),  altOffset: 0.7 },
+        { id: "uav_2", color: 0x00e676, pos: new THREE.Vector3(1.5, 2.3, 4.0),   altOffset: -0.3 }
+      ];
+
+      const MAX_TRAIL = 42;
+      const SAFE_DIST = 2.4;
+      const MAX_SPEED = 0.14;
+
+      const uavs = droneConfigs.map((cfg) => {
+        const mesh = createQuadrotorMesh(cfg.color);
+        mesh.position.copy(cfg.pos);
+        scene.add(mesh);
+
+        // Altitude drop-line to ground plane
+        const dropGeo = new THREE.BufferGeometry().setFromPoints([
+          new THREE.Vector3(cfg.pos.x, 0, cfg.pos.z),
+          cfg.pos.clone()
+        ]);
+        const dropLine = new THREE.Line(
+          dropGeo,
+          new THREE.LineBasicMaterial({ color: cfg.color, transparent: true, opacity: 0.32 })
+        );
+        scene.add(dropLine);
+
+        // Ground shadow ring
+        const groundDot = new THREE.Mesh(
+          new THREE.CircleGeometry(0.16, 16),
+          new THREE.MeshBasicMaterial({ color: cfg.color, transparent: true, opacity: 0.45 })
+        );
+        groundDot.rotation.x = -Math.PI / 2;
+        groundDot.position.y = 0.02;
+        scene.add(groundDot);
+
+        // 3D Flight Trail Ribbon
+        const trailPositions = new Float32Array(MAX_TRAIL * 3);
+        for (let i = 0; i < MAX_TRAIL; i++) {
+          trailPositions[i * 3] = cfg.pos.x;
+          trailPositions[i * 3 + 1] = cfg.pos.y;
+          trailPositions[i * 3 + 2] = cfg.pos.z;
         }
+        const trailGeo = new THREE.BufferGeometry();
+        trailGeo.setAttribute("position", new THREE.BufferAttribute(trailPositions, 3));
+        const trailLine = new THREE.Line(
+          trailGeo,
+          new THREE.LineBasicMaterial({ color: cfg.color, transparent: true, opacity: 0.4 })
+        );
+        scene.add(trailLine);
 
-        u.x += u.vx;
-        u.y += u.vy;
-
-        // Keep inside arena bounds
-        u.x = Math.max(22, Math.min(width - 22, u.x));
-        u.y = Math.max(22, Math.min(height - 22, u.y));
-
-        // Record trajectory trail
-        u.trail.push({ x: u.x, y: u.y });
-        if (u.trail.length > 26) u.trail.shift();
+        return {
+          id: cfg.id,
+          mesh,
+          dropLine,
+          groundDot,
+          trailLine,
+          trailHistory: Array.from({ length: MAX_TRAIL }, () => cfg.pos.clone()),
+          pos: cfg.pos.clone(),
+          vel: new THREE.Vector3(),
+          pbest: cfg.pos.clone(),
+          bestDist: Infinity,
+          altOffset: cfg.altOffset
+        };
       });
-    }
 
-    function drawDrone(u, color) {
-      // Trajectory trail
-      if (u.trail.length > 1) {
-        ctx.beginPath();
-        ctx.moveTo(u.trail[0].x, u.trail[0].y);
-        for (let i = 1; i < u.trail.length; i++) {
-          ctx.lineTo(u.trail[i].x, u.trail[i].y);
-        }
-        ctx.strokeStyle = "rgba(0, 229, 255, 0.22)";
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
+      // Inter-UAV Communication Mesh Lines (3 pairs)
+      const commLines = [];
+      for (let i = 0; i < 3; i++) {
+        const geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
+        const mat = new THREE.LineDashedMaterial({
+          color: 0x00e5ff,
+          dashSize: 0.3,
+          gapSize: 0.2,
+          transparent: true,
+          opacity: 0.45
+        });
+        const line = new THREE.Line(geo, mat);
+        scene.add(line);
+        commLines.push(line);
       }
 
-      // Safety separation ring
-      ctx.beginPath();
-      ctx.arc(u.x, u.y, SAFE_DIST * 0.5, 0, Math.PI * 2);
-      ctx.strokeStyle = "rgba(0, 229, 255, 0.14)";
-      ctx.setLineDash([3, 3]);
-      ctx.lineWidth = 1;
-      ctx.stroke();
-      ctx.setLineDash([]);
+      // Swarm Goal State
+      let swarmMode = "consensus";
+      let userControlled = false;
+      const goalPos = new THREE.Vector3(2.2, 3.0, 0.0);
 
-      // Velocity vector arrow
-      ctx.beginPath();
-      ctx.moveTo(u.x, u.y);
-      ctx.lineTo(u.x + u.vx * 11, u.y + u.vy * 11);
-      ctx.strokeStyle = "#ff9d00";
-      ctx.lineWidth = 1.6;
-      ctx.stroke();
+      function resetPSO() {
+        uavs.forEach((u) => {
+          u.pbest.copy(u.pos);
+          u.bestDist = u.pos.distanceTo(goalPos);
+        });
+      }
 
-      // Quadrotor X-frame arms
-      const angle = Math.atan2(u.vy, u.vx);
-      ctx.save();
-      ctx.translate(u.x, u.y);
-      ctx.rotate(angle + Math.PI / 4);
-      ctx.strokeStyle = color;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(-9, 0); ctx.lineTo(9, 0);
-      ctx.moveTo(0, -9); ctx.lineTo(0, 9);
-      ctx.stroke();
-
-      // 4 Rotor discs
-      [[-8, 0], [8, 0], [0, -8], [0, 8]].forEach(([rx, ry]) => {
-        ctx.beginPath();
-        ctx.arc(rx, ry, 3.2, 0, Math.PI * 2);
-        ctx.fillStyle = "#070b0f";
-        ctx.fill();
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 1.2;
-        ctx.stroke();
+      modeBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          modeBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          swarmMode = btn.dataset.swarmMode;
+          if (swarmMode === "pso") resetPSO();
+        });
       });
-      ctx.restore();
 
-      // Agent ID label
-      ctx.fillStyle = "#e6eef5";
-      ctx.font = "10px 'JetBrains Mono', monospace";
-      ctx.fillText(u.id, u.x + 12, u.y - 10);
-    }
+      // Raycasting Left-Click / Drag on 3D Ground Plane
+      const raycaster = new THREE.Raycaster();
+      const mouseNDC = new THREE.Vector2();
+      let isLeftDragging = false;
 
-    function renderSwarm(time) {
-      stepSwarm(time);
-      ctx.clearRect(0, 0, width, height);
-
-      // Subtle NED coordinate grid inside canvas
-      ctx.strokeStyle = "rgba(30, 45, 61, 0.45)";
-      ctx.lineWidth = 1;
-      for (let x = 0; x < width; x += 40) {
-        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke();
-      }
-      for (let y = 0; y < height; y += 40) {
-        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke();
-      }
-
-      // Draw inter-agent communication mesh links
-      let minSepPx = Infinity;
-      for (let i = 0; i < uavs.length; i++) {
-        for (let j = i + 1; j < uavs.length; j++) {
-          const d = Math.hypot(uavs[i].x - uavs[j].x, uavs[i].y - uavs[j].y);
-          if (d < minSepPx) minSepPx = d;
-
-          ctx.beginPath();
-          ctx.moveTo(uavs[i].x, uavs[i].y);
-          ctx.lineTo(uavs[j].x, uavs[j].y);
-          ctx.strokeStyle = d < SAFE_DIST ? "rgba(255, 157, 0, 0.7)" : "rgba(0, 229, 255, 0.28)";
-          ctx.setLineDash([4, 4]);
-          ctx.lineWidth = 1.2;
-          ctx.stroke();
-          ctx.setLineDash([]);
+      function setGoalFromPointer(e) {
+        const rect = canvas.getBoundingClientRect();
+        mouseNDC.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        mouseNDC.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(mouseNDC, camera);
+        const hits = raycaster.intersectObject(groundPlane);
+        if (hits.length > 0) {
+          userControlled = true;
+          const pt = hits[0].point;
+          goalPos.x = Math.max(-14, Math.min(14, pt.x));
+          goalPos.z = Math.max(-11, Math.min(11, pt.z));
+          goalPos.y = 3.0;
+          if (swarmMode === "pso") resetPSO();
         }
       }
 
-      // Draw Target Waypoint Reticle
-      ctx.beginPath();
-      ctx.arc(goal.x, goal.y, 11, 0, Math.PI * 2);
-      ctx.strokeStyle = "#ff9d00";
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
+      canvas.addEventListener("pointerdown", (e) => {
+        if (e.button === 0) {
+          isLeftDragging = true;
+          setGoalFromPointer(e);
+        }
+      });
+      canvas.addEventListener("pointermove", (e) => {
+        if (isLeftDragging) setGoalFromPointer(e);
+      });
+      window.addEventListener("pointerup", () => { isLeftDragging = false; });
 
-      ctx.beginPath();
-      ctx.moveTo(goal.x - 16, goal.y); ctx.lineTo(goal.x + 16, goal.y);
-      ctx.moveTo(goal.x, goal.y - 16); ctx.lineTo(goal.x, goal.y + 16);
-      ctx.strokeStyle = "rgba(255, 157, 0, 0.55)";
-      ctx.lineWidth = 1;
-      ctx.stroke();
+      // Resize Handler
+      window.addEventListener("resize", () => {
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      });
 
-      ctx.fillStyle = "#ff9d00";
-      ctx.font = "10px 'JetBrains Mono', monospace";
-      ctx.fillText("GOAL_NED", goal.x + 14, goal.y + 14);
+      // Simulation Step
+      const clock = new THREE.Clock();
 
-      // Draw UAVs
-      const colors = ["#00e5ff", "#7ceeff", "#00e676"];
-      uavs.forEach((u, idx) => drawDrone(u, colors[idx % colors.length]));
+      function animate() {
+        requestAnimationFrame(animate);
+        const elapsed = clock.getElapsedTime();
 
-      // Compute centroid convergence error
-      const cx = uavs.reduce((s, u) => s + u.x, 0) / uavs.length;
-      const cy = uavs.reduce((s, u) => s + u.y, 0) / uavs.length;
-      const convErr = (Math.hypot(goal.x - cx, goal.y - cy) / 40).toFixed(2);
-      const minSepMeters = (minSepPx / 40).toFixed(2);
+        // Gentle autonomous 3D figure-eight patrol until user clicks
+        if (!userControlled) {
+          goalPos.x = 2.4 + Math.cos(elapsed * 0.45) * 5.2;
+          goalPos.z = Math.sin(elapsed * 0.9) * 3.6;
+          goalPos.y = 3.0 + Math.sin(elapsed * 0.7) * 0.45;
+        }
 
-      telemetryEl.textContent = `MIN_SEP: ${minSepMeters}m | ERR: ${convErr}m`;
+        // Update 3D Goal Beacon
+        goalGroup.position.set(goalPos.x, 0, goalPos.z);
+        goalBeacon.scale.y = goalPos.y / 3.2;
+        goalBeacon.position.y = goalPos.y / 2;
+        goalSphere.position.y = goalPos.y;
+        goalSphere.rotation.y = elapsed * 1.8;
 
-      requestAnimationFrame(renderSwarm);
-    }
-    requestAnimationFrame(renderSwarm);
+        // Swarm Centroid
+        const centroid = new THREE.Vector3();
+        uavs.forEach((u) => centroid.add(u.pos));
+        centroid.divideScalar(uavs.length);
 
-    /* 2. Featured Hardware Telemetry Deck */
+        // PSO Global Best
+        let gbest = uavs[0];
+        uavs.forEach((u) => {
+          const d = u.pos.distanceTo(goalPos);
+          if (d < u.bestDist) {
+            u.bestDist = d;
+            u.pbest.copy(u.pos);
+          }
+          if (u.bestDist < gbest.bestDist) gbest = u;
+        });
+
+        // Update Each UAV
+        uavs.forEach((u, idx) => {
+          const acc = new THREE.Vector3();
+
+          if (swarmMode === "consensus") {
+            const ang = (idx * Math.PI * 2) / uavs.length + elapsed * 0.35;
+            const radius = 2.1;
+            const target = new THREE.Vector3(
+              goalPos.x + Math.cos(ang) * radius,
+              goalPos.y + u.altOffset,
+              goalPos.z + Math.sin(ang) * radius
+            );
+            acc.addScaledVector(target.sub(u.pos), 0.016);
+
+            // Velocity consensus alignment
+            uavs.forEach((other, j) => {
+              if (idx !== j) {
+                acc.addScaledVector(other.vel.clone().sub(u.vel), 0.06);
+              }
+            });
+          } else if (swarmMode === "formation") {
+            const heading = Math.atan2(goalPos.z - centroid.z, goalPos.x - centroid.x);
+            const slots = [
+              { r: 2.0, a: 0,    y: 0.4 },
+              { r: 2.5, a: 2.35, y: 0.0 },
+              { r: 2.5, a: -2.35, y: 0.0 }
+            ];
+            const s = slots[idx];
+            const target = new THREE.Vector3(
+              goalPos.x + Math.cos(heading + s.a) * s.r,
+              goalPos.y + s.y,
+              goalPos.z + Math.sin(heading + s.a) * s.r
+            );
+            acc.addScaledVector(target.sub(u.pos), 0.024);
+          } else if (swarmMode === "pso") {
+            const r1 = 0.6 + 0.4 * Math.sin(elapsed * 2.5 + idx);
+            const r2 = 0.6 + 0.4 * Math.cos(elapsed * 2.1 + idx * 2);
+            acc.addScaledVector(u.pbest.clone().sub(u.pos), 0.015 * r1);
+            acc.addScaledVector(gbest.pbest.clone().sub(u.pos), 0.02 * r2);
+            acc.addScaledVector(
+              new THREE.Vector3(goalPos.x, goalPos.y + u.altOffset, goalPos.z).sub(u.pos),
+              0.009
+            );
+          }
+
+          // 3D Collision Avoidance Repulsion
+          uavs.forEach((other, j) => {
+            if (idx === j) return;
+            const diff = u.pos.clone().sub(other.pos);
+            const dist = diff.length() || 0.01;
+            if (dist < SAFE_DIST) {
+              const strength = ((SAFE_DIST - dist) / SAFE_DIST) * 0.032;
+              acc.addScaledVector(diff.normalize(), strength);
+            }
+          });
+
+          u.vel.add(acc).multiplyScalar(0.88);
+          if (u.vel.length() > MAX_SPEED) {
+            u.vel.setLength(MAX_SPEED);
+          }
+
+          u.pos.add(u.vel);
+          u.pos.y = Math.max(1.2, Math.min(6.5, u.pos.y));
+
+          // Update 3D Mesh Position, Pitch/Roll Tilt, and Rotor Spin
+          u.mesh.position.copy(u.pos);
+          u.mesh.rotation.z = -u.vel.x * 2.2;
+          u.mesh.rotation.x = u.vel.z * 2.2;
+          u.mesh.userData.rotors.forEach((r) => { r.rotation.y += 0.45; });
+
+          // Update Altitude Drop-line & Ground Shadow
+          const dropArr = u.dropLine.geometry.attributes.position.array;
+          dropArr[0] = u.pos.x; dropArr[1] = 0; dropArr[2] = u.pos.z;
+          dropArr[3] = u.pos.x; dropArr[4] = u.pos.y; dropArr[5] = u.pos.z;
+          u.dropLine.geometry.attributes.position.needsUpdate = true;
+          u.groundDot.position.set(u.pos.x, 0.02, u.pos.z);
+
+          // Update 3D Trail
+          u.trailHistory.push(u.pos.clone());
+          u.trailHistory.shift();
+          const tArr = u.trailLine.geometry.attributes.position.array;
+          for (let k = 0; k < MAX_TRAIL; k++) {
+            tArr[k * 3] = u.trailHistory[k].x;
+            tArr[k * 3 + 1] = u.trailHistory[k].y;
+            tArr[k * 3 + 2] = u.trailHistory[k].z;
+          }
+          u.trailLine.geometry.attributes.position.needsUpdate = true;
+        });
+
+        // Update Communication Mesh Links & Telemetry Readout
+        let minSep = Infinity;
+        let lineIdx = 0;
+        for (let i = 0; i < uavs.length; i++) {
+          for (let j = i + 1; j < uavs.length; j++) {
+            const d = uavs[i].pos.distanceTo(uavs[j].pos);
+            if (d < minSep) minSep = d;
+            const line = commLines[lineIdx++];
+            const arr = line.geometry.attributes.position.array;
+            arr[0] = uavs[i].pos.x; arr[1] = uavs[i].pos.y; arr[2] = uavs[i].pos.z;
+            arr[3] = uavs[j].pos.x; arr[4] = uavs[j].pos.y; arr[5] = uavs[j].pos.z;
+            line.geometry.attributes.position.needsUpdate = true;
+            line.computeLineDistances();
+            line.material.color.setHex(d < SAFE_DIST ? 0xff9d00 : 0x00e5ff);
+          }
+        }
+
+        const convErr = centroid.distanceTo(goalPos);
+        hudSep.textContent = `MIN_SEP: ${minSep.toFixed(2)}m`;
+        hudErr.textContent = `CONV_ERR: ${convErr.toFixed(2)}m`;
+        hudGoal.textContent = `GOAL_NED: (${goalPos.z.toFixed(1)}, ${goalPos.x.toFixed(1)}, -${goalPos.y.toFixed(1)})`;
+
+        controls.update();
+        renderer.render(scene, camera);
+      }
+
+      animate();
+    })();
+
+    /* =====================================================================
+       2. FEATURED HARDWARE TELEMETRY DECK
+       ===================================================================== */
     const tabs = document.querySelectorAll(".deck-tab");
     const deckImg = document.getElementById("deckImg");
     const deckHudTag = document.getElementById("deckHudTag");
@@ -1449,7 +1590,9 @@
       });
     });
 
-    /* 3. Project Filter */
+    /* =====================================================================
+       3. PROJECT ARCHIVE FILTER
+       ===================================================================== */
     const filterBtns = document.querySelectorAll(".f-btn");
     const cards = document.querySelectorAll(".bento-card");
 
@@ -1464,7 +1607,9 @@
       });
     });
 
-    /* 4. Architecture Modal */
+    /* =====================================================================
+       4. SYSTEM ARCHITECTURE MODAL
+       ===================================================================== */
     const specs = {
       swarm: {
         kicker: "SYS_01 // MULTI-AGENT ROS 2 & PX4",
@@ -1515,7 +1660,9 @@
     document.getElementById("mClose").addEventListener("click", () => modal.close());
     modal.addEventListener("click", (e) => { if (e.target === modal) modal.close(); });
 
-    /* 5. Copy Email */
+    /* =====================================================================
+       5. ONE-CLICK EMAIL COPY
+       ===================================================================== */
     const copyBtn = document.getElementById("copyEmail");
     copyBtn.addEventListener("click", async () => {
       const email = copyBtn.dataset.email;
