@@ -18,6 +18,10 @@
       --bg: #060a0e;
       --bg-panel: #0c1219;
       --bg-card: #101821;
+      --bg-sub: #090e13;
+      --topbar-bg: rgba(6, 10, 14, 0.84);
+      --hud-bg: rgba(10, 16, 23, 0.78);
+      --grid-line: rgba(30, 45, 61, 0.22);
       --border: #1d2c3b;
       --border-bright: #2c465f;
       --text: #e6eef5;
@@ -26,8 +30,39 @@
       --cyan-dim: rgba(0, 229, 255, 0.14);
       --amber: #ff9d00;
       --green: #00e676;
+      --hero-bg: radial-gradient(circle at 60% 45%, #0e1a26 0%, #05080c 85%);
+      --hero-vignette:
+        linear-gradient(90deg, rgba(6, 10, 14, 0.9) 0%, rgba(6, 10, 14, 0.55) 36%, rgba(6, 10, 14, 0.08) 70%, rgba(6, 10, 14, 0.35) 100%),
+        linear-gradient(0deg, rgba(6, 10, 14, 0.75) 0%, transparent 22%);
+      --hero-lead-color: #b4c4d4;
+      --hero-shadow: 0 6px 28px rgba(0, 0, 0, 0.75);
       --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    /* Light Blueprint / CAD Lab Theme */
+    [data-theme="light"] {
+      --bg: #f4f7f9;
+      --bg-panel: #ffffff;
+      --bg-card: #ffffff;
+      --bg-sub: #eaf0f4;
+      --topbar-bg: rgba(244, 247, 249, 0.86);
+      --hud-bg: rgba(255, 255, 255, 0.84);
+      --grid-line: rgba(29, 99, 130, 0.07);
+      --border: #d5e0e6;
+      --border-bright: #b4c7d2;
+      --text: #0f1922;
+      --muted: #4d6173;
+      --cyan: #007799;
+      --cyan-dim: rgba(0, 119, 153, 0.11);
+      --amber: #c96a00;
+      --green: #0b8a42;
+      --hero-bg: radial-gradient(circle at 60% 45%, #dfeaf0 0%, #edf3f7 85%);
+      --hero-vignette:
+        linear-gradient(90deg, rgba(244, 247, 249, 0.94) 0%, rgba(244, 247, 249, 0.68) 38%, rgba(244, 247, 249, 0.06) 72%, rgba(244, 247, 249, 0.3) 100%),
+        linear-gradient(0deg, rgba(244, 247, 249, 0.78) 0%, transparent 22%);
+      --hero-lead-color: #36495a;
+      --hero-shadow: none;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -40,9 +75,10 @@
       font-family: var(--font-sans);
       line-height: 1.6;
       overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
       background-image:
-        linear-gradient(to right, rgba(30, 45, 61, 0.22) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(30, 45, 61, 0.22) 1px, transparent 1px);
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
       background-size: 44px 44px;
     }
 
@@ -55,10 +91,11 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(6, 10, 14, 0.84);
+      background: var(--topbar-bg);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
+      transition: background 0.25s ease, border-color 0.25s ease;
     }
     .topbar-inner {
       display: flex;
@@ -92,13 +129,70 @@
     nav {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 20px;
       font-family: var(--font-mono);
       font-size: 0.8rem;
     }
     nav a { color: var(--muted); transition: color 0.2s; }
     nav a:hover { color: var(--cyan); }
     nav a span { color: var(--cyan); opacity: 0.7; }
+
+    /* Compact Light / Dark Mode Toggle Slider */
+    .theme-switch {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 52px;
+      height: 28px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .theme-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+    .switch-track {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: var(--bg-sub);
+      border: 1px solid var(--border-bright);
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6px;
+      font-size: 0.72rem;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    .theme-switch:hover .switch-track {
+      border-color: var(--cyan);
+    }
+    .switch-icon {
+      line-height: 1;
+      user-select: none;
+      opacity: 0.65;
+    }
+    .switch-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 8px rgba(0, 229, 255, 0.45);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease;
+    }
+    .theme-switch input:checked + .switch-track .switch-thumb {
+      transform: translateX(24px);
+    }
+    .theme-switch input:focus-visible + .switch-track {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
 
     .btn-cyber {
       display: inline-flex;
@@ -129,7 +223,7 @@
       width: 100vw;
       margin-left: calc(50% - 50vw);
       height: clamp(540px, 78vh, 780px);
-      background: radial-gradient(circle at 60% 45%, #0e1a26 0%, #05080c 85%);
+      background: var(--hero-bg);
       border-bottom: 1px solid var(--border-bright);
       overflow: hidden;
     }
@@ -143,14 +237,11 @@
       cursor: crosshair;
     }
 
-    /* Vignette edge gradient so left hero copy stays ultra-crisp */
     .hero-vignette {
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background:
-        linear-gradient(90deg, rgba(6, 10, 14, 0.9) 0%, rgba(6, 10, 14, 0.55) 36%, rgba(6, 10, 14, 0.08) 70%, rgba(6, 10, 14, 0.35) 100%),
-        linear-gradient(0deg, rgba(6, 10, 14, 0.75) 0%, transparent 22%);
+      background: var(--hero-vignette);
       z-index: 2;
     }
 
@@ -164,7 +255,7 @@
       align-items: center;
       gap: 10px;
       padding: 8px 12px;
-      background: rgba(10, 16, 23, 0.78);
+      background: var(--hud-bg);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--border-bright);
@@ -176,7 +267,7 @@
     .mode-switch { display: flex; gap: 4px; }
     .mode-btn {
       padding: 4px 10px;
-      background: #111922;
+      background: var(--bg-card);
       border: 1px solid var(--border-bright);
       color: var(--muted);
       font-family: var(--font-mono);
@@ -193,7 +284,7 @@
       font-weight: 700;
     }
 
-    /* Hero Content Overlay (Pointer-events pass through except buttons) */
+    /* Hero Content Overlay */
     .hero-overlay {
       position: relative;
       z-index: 4;
@@ -212,7 +303,7 @@
       align-items: center;
       gap: 8px;
       padding: 5px 12px;
-      background: rgba(12, 18, 25, 0.85);
+      background: var(--hud-bg);
       border: 1px solid var(--border-bright);
       border-radius: 4px;
       font-family: var(--font-mono);
@@ -226,16 +317,16 @@
       font-weight: 700;
       line-height: 1.04;
       letter-spacing: -0.04em;
-      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.75);
+      text-shadow: var(--hero-shadow);
     }
     .hero-copy h1 .accent-text {
-      background: linear-gradient(90deg, var(--cyan), #8cf3ff);
+      background: linear-gradient(90deg, var(--cyan), #38bdf8);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
     .hero-lead {
       margin: 18px 0 26px;
-      color: #b4c4d4;
+      color: var(--hero-lead-color);
       font-size: 1.06rem;
     }
     .hero-ctas {
@@ -258,14 +349,14 @@
     }
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(0, 229, 255, 0.35);
+      box-shadow: 0 8px 24px rgba(0, 180, 216, 0.32);
     }
     .btn-ghost {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       padding: 12px 20px;
-      background: rgba(12, 18, 25, 0.82);
+      background: var(--hud-bg);
       backdrop-filter: blur(8px);
       border: 1px solid var(--border-bright);
       color: var(--text);
@@ -292,7 +383,7 @@
       flex-wrap: wrap;
       gap: 10px;
       padding: 9px 16px;
-      background: rgba(10, 16, 23, 0.78);
+      background: var(--hud-bg);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--border-bright);
@@ -342,7 +433,7 @@
       display: flex;
       flex-direction: column;
       border-right: 1px solid var(--border);
-      background: #090e13;
+      background: var(--bg-sub);
     }
     .deck-tab {
       text-align: left;
@@ -357,7 +448,7 @@
       position: relative;
     }
     .deck-tab:last-child { border-bottom: 0; }
-    .deck-tab:hover { background: rgba(255, 255, 255, 0.02); color: var(--text); }
+    .deck-tab:hover { background: rgba(128, 128, 128, 0.05); color: var(--text); }
     .deck-tab.active {
       background: var(--bg-panel);
       color: var(--text);
@@ -404,7 +495,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.28) 50%);
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.22) 50%);
       background-size: 100% 4px;
       pointer-events: none;
     }
@@ -414,8 +505,8 @@
       right: 14px;
       padding: 4px 10px;
       background: rgba(7, 11, 15, 0.82);
-      border: 1px solid var(--cyan);
-      color: var(--cyan);
+      border: 1px solid #00e5ff;
+      color: #00e5ff;
       font-family: var(--font-mono);
       font-size: 0.72rem;
       border-radius: 3px;
@@ -470,7 +561,7 @@
     .bento-card:hover {
       transform: translateY(-4px);
       border-color: var(--cyan);
-      box-shadow: 0 14px 34px rgba(0, 229, 255, 0.08);
+      box-shadow: 0 14px 34px rgba(0, 150, 199, 0.12);
     }
     .bento-card.hidden { display: none; }
 
@@ -506,7 +597,7 @@
     .telemetry-readout {
       margin-top: auto;
       padding: 10px 12px;
-      background: #090e14;
+      background: var(--bg-sub);
       border: 1px solid var(--border);
       border-left: 3px solid var(--cyan);
       border-radius: 4px;
@@ -595,7 +686,7 @@
     .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip {
       padding: 6px 12px;
-      background: #0a1017;
+      background: var(--bg-sub);
       border: 1px solid var(--border-bright);
       border-radius: 4px;
       font-family: var(--font-mono);
@@ -626,12 +717,12 @@
       overflow: hidden;
       border: 1px solid var(--border-bright);
       aspect-ratio: 1 / 1.1;
-      background: #0a1017;
+      background: var(--bg-sub);
     }
     .avatar-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .terminal-contact {
-      background: #090e14;
+      background: var(--bg-card);
       border: 1px solid var(--border-bright);
       border-radius: 10px;
       overflow: hidden;
@@ -641,7 +732,7 @@
       align-items: center;
       gap: 8px;
       padding: 10px 16px;
-      background: #0f1720;
+      background: var(--bg-sub);
       border-bottom: 1px solid var(--border);
       font-family: var(--font-mono);
       font-size: 0.75rem;
@@ -679,15 +770,15 @@
       padding: 0;
       max-width: 620px;
       width: calc(100% - 32px);
-      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.45);
     }
     dialog.arch-modal::backdrop {
-      background: rgba(3, 6, 9, 0.82);
+      background: rgba(3, 6, 9, 0.75);
       backdrop-filter: blur(5px);
     }
     .modal-top {
       padding: 18px 22px;
-      background: #090e14;
+      background: var(--bg-sub);
       border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
@@ -757,6 +848,17 @@
         <a href="#projects"><span>02.</span> ARCHIVE</a>
         <a href="#experience"><span>03.</span> LOGS</a>
         <a href="#skills"><span>04.</span> STACK</a>
+
+        <!-- Compact Light / Dark Mode Slider -->
+        <label class="theme-switch" title="Toggle Light / Dark Mode" aria-label="Toggle Light or Dark Mode">
+          <input type="checkbox" id="themeToggle">
+          <span class="switch-track">
+            <span class="switch-icon" aria-hidden="true">☾</span>
+            <span class="switch-icon" aria-hidden="true">☀</span>
+            <span class="switch-thumb"></span>
+          </span>
+        </label>
+
         <a class="btn-cyber" href="assets/Soham_Sarpotdar_Resume.pdf" target="_blank" rel="noreferrer">CV.PDF ↓</a>
       </nav>
     </div>
@@ -1122,6 +1224,29 @@
 
   <script>
     /* =====================================================================
+       0. LIGHT / DARK THEME SLIDER + 3D SCENE SYNC
+       ===================================================================== */
+    const themeToggle = document.getElementById("themeToggle");
+    let updateSwarmTheme = null;
+
+    function applyTheme(theme) {
+      const isLight = theme === "light";
+      document.documentElement.setAttribute("data-theme", theme);
+      themeToggle.checked = isLight;
+      localStorage.setItem("portfolio-theme", theme);
+      if (typeof updateSwarmTheme === "function") {
+        updateSwarmTheme(isLight);
+      }
+    }
+
+    const savedTheme = localStorage.getItem("portfolio-theme") || "dark";
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener("change", () => {
+      applyTheme(themeToggle.checked ? "light" : "dark");
+    });
+
+    /* =====================================================================
        1. FULL-WIDTH 3D MULTI-UAV SWARM SIMULATOR (THREE.JS)
        ===================================================================== */
     (function initSwarm3D() {
@@ -1143,14 +1268,12 @@
         0.1,
         150
       );
-      // Offset camera slightly to the right so the swarm frames cleanly beside the left hero text
       camera.position.set(2.5, 11.5, 16.5);
 
       const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       renderer.setSize(container.clientWidth, container.clientHeight);
 
-      // OrbitControls: Right-drag orbits, Scroll zooms, Left-click reserved for setting 3D waypoints
       const controls = new THREE.OrbitControls(camera, canvas);
       controls.target.set(-1.8, 1.5, 0);
       controls.enableDamping = true;
@@ -1164,18 +1287,26 @@
         RIGHT: THREE.MOUSE.ROTATE
       };
 
-      // Lighting
-      const ambientLight = new THREE.AmbientLight(0x88b4d8, 0.75);
+      const ambientLight = new THREE.AmbientLight(0x88b4d8, 0.85);
       scene.add(ambientLight);
       const dirLight = new THREE.DirectionalLight(0x00e5ff, 1.1);
       dirLight.position.set(10, 20, 10);
       scene.add(dirLight);
 
-      // 3D NED Ground Reference Grid
-      const gridHelper = new THREE.GridHelper(48, 32, 0x1f3a52, 0x11202e);
+      let gridHelper = new THREE.GridHelper(48, 32, 0x1f3a52, 0x11202e);
       scene.add(gridHelper);
 
-      // Invisible ground plane for raycasting clicks
+      // Sync 3D Fog & Grid Colors with Light/Dark Mode
+      updateSwarmTheme = function (isLight) {
+        scene.fog.color.setHex(isLight ? 0xedf3f7 : 0x060a0e);
+        scene.remove(gridHelper);
+        gridHelper = isLight
+          ? new THREE.GridHelper(48, 32, 0x9ab5c4, 0xc9dae3)
+          : new THREE.GridHelper(48, 32, 0x1f3a52, 0x11202e);
+        scene.add(gridHelper);
+      };
+      updateSwarmTheme(document.documentElement.getAttribute("data-theme") === "light");
+
       const groundPlane = new THREE.Mesh(
         new THREE.PlaneGeometry(60, 60),
         new THREE.MeshBasicMaterial({ visible: false })
@@ -1183,7 +1314,6 @@
       groundPlane.rotation.x = -Math.PI / 2;
       scene.add(groundPlane);
 
-      // Target Waypoint Beacon (3D Ring + Vertical Laser Pillar)
       const goalGroup = new THREE.Group();
       const goalRing = new THREE.Mesh(
         new THREE.RingGeometry(0.45, 0.62, 32),
@@ -1207,18 +1337,15 @@
       goalGroup.add(goalRing, goalBeacon, goalSphere);
       scene.add(goalGroup);
 
-      // Build 3D Quadrotor Mesh Factory
       function createQuadrotorMesh(accentHex) {
         const group = new THREE.Group();
 
-        // Central carbon-fiber fuselage
         const body = new THREE.Mesh(
           new THREE.BoxGeometry(0.55, 0.16, 0.55),
           new THREE.MeshStandardMaterial({ color: 0x182430, metalness: 0.6, roughness: 0.3 })
         );
         group.add(body);
 
-        // Glowing forward nose LED
         const nose = new THREE.Mesh(
           new THREE.BoxGeometry(0.22, 0.08, 0.08),
           new THREE.MeshBasicMaterial({ color: 0xff9d00 })
@@ -1226,12 +1353,11 @@
         nose.position.set(0, 0.02, 0.29);
         group.add(nose);
 
-        // X-frame arms & 4 spinning rotor discs
         const armMat = new THREE.MeshStandardMaterial({ color: 0x3b536b, metalness: 0.5 });
         const rotorMat = new THREE.MeshBasicMaterial({
           color: accentHex,
           transparent: true,
-          opacity: 0.42,
+          opacity: 0.48,
           side: THREE.DoubleSide
         });
 
@@ -1251,13 +1377,12 @@
           rotors.push(rotor);
         });
 
-        // Safety separation halo around drone
         const halo = new THREE.Mesh(
           new THREE.RingGeometry(1.15, 1.2, 32),
           new THREE.MeshBasicMaterial({
             color: accentHex,
             transparent: true,
-            opacity: 0.25,
+            opacity: 0.28,
             side: THREE.DoubleSide
           })
         );
@@ -1268,11 +1393,10 @@
         return group;
       }
 
-      // Initialize 3 UAV Agents (uav_0, uav_1, uav_2)
       const droneConfigs = [
-        { id: "uav_0", color: 0x00e5ff, pos: new THREE.Vector3(-2.0, 2.8, -3.5), altOffset: 0.2 },
-        { id: "uav_1", color: 0x7ceeff, pos: new THREE.Vector3(4.5, 3.4, -2.5),  altOffset: 0.7 },
-        { id: "uav_2", color: 0x00e676, pos: new THREE.Vector3(1.5, 2.3, 4.0),   altOffset: -0.3 }
+        { id: "uav_0", color: 0x0099bb, pos: new THREE.Vector3(-2.0, 2.8, -3.5), altOffset: 0.2 },
+        { id: "uav_1", color: 0x00b4d8, pos: new THREE.Vector3(4.5, 3.4, -2.5),  altOffset: 0.7 },
+        { id: "uav_2", color: 0x00b85c, pos: new THREE.Vector3(1.5, 2.3, 4.0),   altOffset: -0.3 }
       ];
 
       const MAX_TRAIL = 42;
@@ -1284,27 +1408,24 @@
         mesh.position.copy(cfg.pos);
         scene.add(mesh);
 
-        // Altitude drop-line to ground plane
         const dropGeo = new THREE.BufferGeometry().setFromPoints([
           new THREE.Vector3(cfg.pos.x, 0, cfg.pos.z),
           cfg.pos.clone()
         ]);
         const dropLine = new THREE.Line(
           dropGeo,
-          new THREE.LineBasicMaterial({ color: cfg.color, transparent: true, opacity: 0.32 })
+          new THREE.LineBasicMaterial({ color: cfg.color, transparent: true, opacity: 0.38 })
         );
         scene.add(dropLine);
 
-        // Ground shadow ring
         const groundDot = new THREE.Mesh(
           new THREE.CircleGeometry(0.16, 16),
-          new THREE.MeshBasicMaterial({ color: cfg.color, transparent: true, opacity: 0.45 })
+          new THREE.MeshBasicMaterial({ color: cfg.color, transparent: true, opacity: 0.5 })
         );
         groundDot.rotation.x = -Math.PI / 2;
         groundDot.position.y = 0.02;
         scene.add(groundDot);
 
-        // 3D Flight Trail Ribbon
         const trailPositions = new Float32Array(MAX_TRAIL * 3);
         for (let i = 0; i < MAX_TRAIL; i++) {
           trailPositions[i * 3] = cfg.pos.x;
@@ -1315,7 +1436,7 @@
         trailGeo.setAttribute("position", new THREE.BufferAttribute(trailPositions, 3));
         const trailLine = new THREE.Line(
           trailGeo,
-          new THREE.LineBasicMaterial({ color: cfg.color, transparent: true, opacity: 0.4 })
+          new THREE.LineBasicMaterial({ color: cfg.color, transparent: true, opacity: 0.45 })
         );
         scene.add(trailLine);
 
@@ -1334,23 +1455,21 @@
         };
       });
 
-      // Inter-UAV Communication Mesh Lines (3 pairs)
       const commLines = [];
       for (let i = 0; i < 3; i++) {
         const geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
         const mat = new THREE.LineDashedMaterial({
-          color: 0x00e5ff,
+          color: 0x0099bb,
           dashSize: 0.3,
           gapSize: 0.2,
           transparent: true,
-          opacity: 0.45
+          opacity: 0.5
         });
         const line = new THREE.Line(geo, mat);
         scene.add(line);
         commLines.push(line);
       }
 
-      // Swarm Goal State
       let swarmMode = "consensus";
       let userControlled = false;
       const goalPos = new THREE.Vector3(2.2, 3.0, 0.0);
@@ -1371,7 +1490,6 @@
         });
       });
 
-      // Raycasting Left-Click / Drag on 3D Ground Plane
       const raycaster = new THREE.Raycaster();
       const mouseNDC = new THREE.Vector2();
       let isLeftDragging = false;
@@ -1403,40 +1521,34 @@
       });
       window.addEventListener("pointerup", () => { isLeftDragging = false; });
 
-      // Resize Handler
       window.addEventListener("resize", () => {
         camera.aspect = container.clientWidth / container.clientHeight;
         camera.updateProjectionMatrix();
         renderer.setSize(container.clientWidth, container.clientHeight);
       });
 
-      // Simulation Step
       const clock = new THREE.Clock();
 
       function animate() {
         requestAnimationFrame(animate);
         const elapsed = clock.getElapsedTime();
 
-        // Gentle autonomous 3D figure-eight patrol until user clicks
         if (!userControlled) {
           goalPos.x = 2.4 + Math.cos(elapsed * 0.45) * 5.2;
           goalPos.z = Math.sin(elapsed * 0.9) * 3.6;
           goalPos.y = 3.0 + Math.sin(elapsed * 0.7) * 0.45;
         }
 
-        // Update 3D Goal Beacon
         goalGroup.position.set(goalPos.x, 0, goalPos.z);
         goalBeacon.scale.y = goalPos.y / 3.2;
         goalBeacon.position.y = goalPos.y / 2;
         goalSphere.position.y = goalPos.y;
         goalSphere.rotation.y = elapsed * 1.8;
 
-        // Swarm Centroid
         const centroid = new THREE.Vector3();
         uavs.forEach((u) => centroid.add(u.pos));
         centroid.divideScalar(uavs.length);
 
-        // PSO Global Best
         let gbest = uavs[0];
         uavs.forEach((u) => {
           const d = u.pos.distanceTo(goalPos);
@@ -1447,7 +1559,6 @@
           if (u.bestDist < gbest.bestDist) gbest = u;
         });
 
-        // Update Each UAV
         uavs.forEach((u, idx) => {
           const acc = new THREE.Vector3();
 
@@ -1461,7 +1572,6 @@
             );
             acc.addScaledVector(target.sub(u.pos), 0.016);
 
-            // Velocity consensus alignment
             uavs.forEach((other, j) => {
               if (idx !== j) {
                 acc.addScaledVector(other.vel.clone().sub(u.vel), 0.06);
@@ -1492,7 +1602,6 @@
             );
           }
 
-          // 3D Collision Avoidance Repulsion
           uavs.forEach((other, j) => {
             if (idx === j) return;
             const diff = u.pos.clone().sub(other.pos);
@@ -1511,20 +1620,17 @@
           u.pos.add(u.vel);
           u.pos.y = Math.max(1.2, Math.min(6.5, u.pos.y));
 
-          // Update 3D Mesh Position, Pitch/Roll Tilt, and Rotor Spin
           u.mesh.position.copy(u.pos);
           u.mesh.rotation.z = -u.vel.x * 2.2;
           u.mesh.rotation.x = u.vel.z * 2.2;
           u.mesh.userData.rotors.forEach((r) => { r.rotation.y += 0.45; });
 
-          // Update Altitude Drop-line & Ground Shadow
           const dropArr = u.dropLine.geometry.attributes.position.array;
           dropArr[0] = u.pos.x; dropArr[1] = 0; dropArr[2] = u.pos.z;
           dropArr[3] = u.pos.x; dropArr[4] = u.pos.y; dropArr[5] = u.pos.z;
           u.dropLine.geometry.attributes.position.needsUpdate = true;
           u.groundDot.position.set(u.pos.x, 0.02, u.pos.z);
 
-          // Update 3D Trail
           u.trailHistory.push(u.pos.clone());
           u.trailHistory.shift();
           const tArr = u.trailLine.geometry.attributes.position.array;
@@ -1536,7 +1642,6 @@
           u.trailLine.geometry.attributes.position.needsUpdate = true;
         });
 
-        // Update Communication Mesh Links & Telemetry Readout
         let minSep = Infinity;
         let lineIdx = 0;
         for (let i = 0; i < uavs.length; i++) {
@@ -1549,7 +1654,7 @@
             arr[3] = uavs[j].pos.x; arr[4] = uavs[j].pos.y; arr[5] = uavs[j].pos.z;
             line.geometry.attributes.position.needsUpdate = true;
             line.computeLineDistances();
-            line.material.color.setHex(d < SAFE_DIST ? 0xff9d00 : 0x00e5ff);
+            line.material.color.setHex(d < SAFE_DIST ? 0xff9d00 : 0x0099bb);
           }
         }
 
