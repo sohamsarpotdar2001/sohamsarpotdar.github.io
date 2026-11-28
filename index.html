@@ -486,7 +486,8 @@
       background: #05080b;
       overflow: hidden;
     }
-    .deck-media img {
+    .deck-media img,
+    .deck-media video {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -930,7 +931,8 @@
         <div class="deck">
           <div class="deck-tabs" role="tablist">
             <button class="deck-tab active" type="button" role="tab" aria-selected="true"
-              data-img="assets/drone-swarm2.gif"
+              data-video="assets/drone-swarm.mp4"
+              data-poster="assets/drone-swarm.png"
               data-hud="SWARM_CTRL: ROS 2 + PX4"
               data-desc="Decentralized multi-UAV coordination and distributed SLAM in ROS 2 and Gazebo for autonomous exploration without a central ground station."
               data-modal="swarm">
@@ -940,7 +942,8 @@
             </button>
 
             <button class="deck-tab" type="button" role="tab" aria-selected="false"
-              data-img="assets/hexapod.gif"
+              data-video="assets/hexapod-video.mp4"
+              data-poster="assets/hexapod-16-9.png"
               data-hud="GAIT_CONTROL: 18-DOF IK"
               data-desc="Custom 3D-printed 6-legged platform executing analytical inverse-kinematics tripod and wave gaits with 10 cm vertical step clearance."
               data-modal="hexapod">
@@ -950,20 +953,24 @@
             </button>
 
             <button class="deck-tab" type="button" role="tab" aria-selected="false"
-              data-img="assets/turtlebot.gif"
+              data-video="assets/turtlebot-video.mp4"
+              data-poster="assets/turtlebot.png"
               data-hud="NAVIGATION: ROS 2 + LIDAR"
-              data-desc="Heterogeneous air-ground autonomy where an overhead quadcopter extracts a topological map and streams collision-free waypoints to a TurtleBot."
+              data-desc="An autonomous navigation system for the TurtleBot robot to explore an unknown area while avoiding any obstacles and generate a 2D occupancy grid map."
               data-modal="aerial">
               <span class="tab-id">GROUND ROBOT</span>
-              <strong>Aerial-Guided TurtleBot</strong>
-              <small>Perception · Path Planning</small>
+              <strong>Turtlebot Navigation</strong>
+              <small>Localization · Mapping</small>
             </button>
           </div>
 
           <div class="deck-viewport">
             <div class="deck-media">
               <span class="deck-hud-tag" id="deckHudTag">SWARM_CTRL: ROS 2 + PX4</span>
-              <img id="deckImg" src="assets/drone-swarm2.gif" alt="Featured robotics project feed">
+              <img id="deckImg" src="" alt="Featured robotics project feed" style="display: none;">
+              <video id="deckVideo" autoplay loop muted playsinline poster="assets/drone-swarm.png">
+                <source src="assets/drone-swarm.mp4" type="video/mp4">
+              </video>
             </div>
             <div class="deck-info">
               <p id="deckDesc">Decentralized multi-UAV coordination and distributed SLAM in ROS 2 and Gazebo for autonomous exploration without a central ground station.</p>
@@ -1011,7 +1018,7 @@
 
           <article class="bento-card" data-cat="hardware">
             <div class="bento-media">
-              <img src="assets/hexapod.png" alt="Hexapod robot CAD and hardware">
+              <img src="assets/hexapod-16-9.png" alt="Hexapod robot CAD and hardware">
             </div>
             <div class="bento-body">
               <div class="bento-top">
@@ -1886,9 +1893,26 @@
        ===================================================================== */
     const tabs = document.querySelectorAll(".deck-tab");
     const deckImg = document.getElementById("deckImg");
+    const deckVideo = document.getElementById("deckVideo");
     const deckHudTag = document.getElementById("deckHudTag");
     const deckDesc = document.getElementById("deckDesc");
     const deckSpecBtn = document.getElementById("deckSpecBtn");
+
+    function renderDeckMedia(tab) {
+      if (tab.dataset.video) {
+        deckImg.style.display = "none";
+        deckVideo.style.display = "block";
+        if (tab.dataset.poster) deckVideo.poster = tab.dataset.poster;
+        deckVideo.src = tab.dataset.video;
+        deckVideo.load();
+        deckVideo.play().catch(() => {});
+      } else if (tab.dataset.img) {
+        deckVideo.pause();
+        deckVideo.style.display = "none";
+        deckImg.style.display = "block";
+        deckImg.src = tab.dataset.img;
+      }
+    }
 
     tabs.forEach((tab) => {
       tab.addEventListener("click", () => {
@@ -1899,12 +1923,16 @@
         tab.classList.add("active");
         tab.setAttribute("aria-selected", "true");
 
-        deckImg.src = tab.dataset.img;
+        renderDeckMedia(tab);
         deckHudTag.textContent = tab.dataset.hud;
         deckDesc.textContent = tab.dataset.desc;
         deckSpecBtn.dataset.modal = tab.dataset.modal;
       });
     });
+
+    // Initialize first tab's media on page load
+    const initialTab = document.querySelector(".deck-tab.active");
+    if (initialTab) renderDeckMedia(initialTab);
 
     /* =====================================================================
        3. PROJECT ARCHIVE FILTER
