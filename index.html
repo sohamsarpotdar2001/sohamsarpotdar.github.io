@@ -2050,21 +2050,6 @@
       });
     });
 
-    /* =====================================================================
-       5. ONE-CLICK EMAIL COPY
-       ===================================================================== */
-    const copyBtn = document.getElementById("copyEmail");
-    copyBtn.addEventListener("click", async () => {
-      const email = copyBtn.dataset.email;
-      try {
-        await navigator.clipboard.writeText(email);
-        copyBtn.textContent = "COPIED TO CLIPBOARD ✓";
-        setTimeout(() => { copyBtn.textContent = "COPY ADDRESS"; }, 2200);
-      } catch {
-        window.location.href = `mailto:${email}`;
-      }
-    });
-
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
 </body>
