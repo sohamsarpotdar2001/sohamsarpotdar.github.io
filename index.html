@@ -2036,6 +2036,9 @@
     const initialTab = document.querySelector(".deck-tab.active");
     if (initialTab) renderDeckMedia(initialTab);
 
+    const filterBtns = document.querySelectorAll(".f-btn");
+    const cards = document.querySelectorAll(".bento-card");
+
     filterBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
         filterBtns.forEach((b) => b.classList.remove("active"));
