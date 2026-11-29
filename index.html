@@ -912,7 +912,6 @@
           <div class="deck-tabs" role="tablist">
             <button class="deck-tab active" type="button" role="tab" aria-selected="true"
               data-video="assets/drone-swarm.mp4, assets/drone-swarm-close.mp4, assets/drone-swarm-default.mp4"
-              data-poster="assets/drone-swarm.png"
               data-hud="SWARM_CTRL: ROS 2 + PX4"
               data-desc="Decentralized multi-UAV coordination and distributed SLAM in ROS 2 and Gazebo for autonomous exploration without a central ground station.">
               <span class="tab-id">AERIAL SWARM</span>
@@ -922,7 +921,6 @@
 
             <button class="deck-tab" type="button" role="tab" aria-selected="false"
               data-video="assets/hexapod-video.mp4, assets/hexapod-obstacle.mp4, assets/hexapod-obstacles.mp4"
-              data-poster="assets/hexapod-16-9.png"
               data-hud="GAIT_CONTROL: 18-DOF IK"
               data-desc="Custom 3D-printed 6-legged platform executing analytical inverse-kinematics tripod and wave gaits with 10 cm vertical step clearance.">
               <span class="tab-id">LEGGED ROBOT</span>
@@ -932,7 +930,6 @@
 
             <button class="deck-tab" type="button" role="tab" aria-selected="false"
               data-video="assets/turtlebot-video.mp4, assets/turtlebot-hallway.mp4"
-              data-poster="assets/turtlebot.png"
               data-hud="NAVIGATION: ROS 2 + LIDAR"
               data-desc="An autonomous navigation system for the TurtleBot robot to explore an unknown area while avoiding any obstacles and generate a 2D occupancy grid map.">
               <span class="tab-id">GROUND ROBOT</span>
@@ -945,7 +942,7 @@
             <div class="deck-media">
               <span class="deck-hud-tag" id="deckHudTag">SWARM_CTRL: ROS 2 + PX4</span>
               <img id="deckImg" src="" alt="Featured robotics project feed" style="display: none;">
-              <video id="deckVideo" autoplay muted playsinline poster="assets/drone-swarm.png"></video>
+              <video id="deckVideo" autoplay muted playsinline preload="auto"></video>
             </div>
             <div class="deck-info">
               <p id="deckDesc">Decentralized multi-UAV coordination and distributed SLAM in ROS 2 and Gazebo for autonomous exploration without a central ground station.</p>
@@ -1908,13 +1905,14 @@
       if (rawVideos) {
         activePlaylist = rawVideos.split(",").map((s) => s.trim()).filter(Boolean);
         deckImg.style.display = "none";
+        deckVideo.removeAttribute("poster");
         deckVideo.style.display = "block";
-        if (tab.dataset.poster) deckVideo.poster = tab.dataset.poster;
         playDeckClip(0);
       } else if (tab.dataset.img) {
         activePlaylist = [];
         deckVideo.pause();
         deckVideo.removeAttribute("src");
+        deckVideo.removeAttribute("poster");
         deckVideo.style.display = "none";
         deckImg.style.display = "block";
         deckImg.src = tab.dataset.img;
