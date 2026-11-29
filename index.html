@@ -1914,7 +1914,6 @@
 
       const swapWhenReady = () => {
         if (session !== deckSessionId) return;
-        // Bring preloaded video to front before hiding the previous frame
         nextVid.style.zIndex = "2";
         nextVid.style.opacity = "1";
         currentVid.style.zIndex = "1";
@@ -1924,7 +1923,7 @@
         activeBufferIdx = 1 - activeBufferIdx;
         playlistIndex = nextIndex;
 
-        // Immediately preload the following clip into the newly freed buffer
+        // Preload the next clip in sequence into the newly freed buffer
         const followingIndex = (playlistIndex + 1) % activePlaylist.length;
         preloadBuffer(currentVid, activePlaylist[followingIndex]);
       };
@@ -1949,33 +1948,57 @@
       if (rawVideos) {
         activePlaylist = rawVideos.split(",").map((s) => s.trim()).filter(Boolean);
         playlistIndex = 0;
-        activeBufferIdx = 0;
 
-        deckImg.style.display = "none";
-        deckVideoA.style.display = "block";
-        deckVideoB.style.display = "block";
+        // Load the new tab's first clip into the STANDBY buffer so the
+        // previous tab's frame stays visible until the new video is ready
+        const prevVid = videoBuffers[activeBufferIdx];
+        const incomingIdx = 1 - activeBufferIdx;
+        const incomingVid = videoBuffers[incomingIdx];
 
-        deckVideoA.style.zIndex = "2";
-        deckVideoA.style.opacity = "1";
-        deckVideoB.style.zIndex = "1";
-        deckVideoB.style.opacity = "0";
+        incomingVid.style.display = "block";
+        incomingVid.style.zIndex = "1";
+        incomingVid.style.opacity = "0";
+        preloadBuffer(incomingVid, activePlaylist[0]);
 
-        preloadBuffer(deckVideoA, activePlaylist[0]);
-        deckVideoA.play().catch(() => {});
+        const revealNewTabVideo = () => {
+          if (session !== deckSessionId) return;
 
-        // Preload clip #2 into Buffer B right away
-        if (activePlaylist.length > 1) {
-          preloadBuffer(deckVideoB, activePlaylist[1]);
-        }
+          incomingVid.style.zIndex = "2";
+          incomingVid.style.opacity = "1";
+
+          // Hide old media only AFTER incomingVid has painted its first frame
+          prevVid.style.zIndex = "1";
+          prevVid.style.opacity = "0";
+          prevVid.pause();
+          deckImg.style.display = "none";
+
+          activeBufferIdx = incomingIdx;
+
+          // Preload clip #2 of the new tab into the now-hidden buffer
+          if (activePlaylist.length > 1) {
+            preloadBuffer(prevVid, activePlaylist[1]);
+          }
+        };
+
+        incomingVid.addEventListener("playing", revealNewTabVideo, { once: true });
+        incomingVid.play().catch(() => {});
       } else if (tab.dataset.img) {
         activePlaylist = [];
-        videoBuffers.forEach((v) => {
-          v.pause();
-          v.removeAttribute("src");
-          v.style.display = "none";
-        });
-        deckImg.style.display = "block";
-        deckImg.src = tab.dataset.img;
+        // Preload the image in memory before hiding the active video
+        const loader = new Image();
+        loader.onload = () => {
+          if (session !== deckSessionId) return;
+          deckImg.src = tab.dataset.img;
+          deckImg.style.zIndex = "2";
+          deckImg.style.display = "block";
+
+          videoBuffers.forEach((v) => {
+            v.pause();
+            v.style.opacity = "0";
+            v.style.zIndex = "1";
+          });
+        };
+        loader.src = tab.dataset.img;
       }
     }
 
@@ -1991,6 +2014,22 @@
         renderDeckMedia(tab);
         deckHudTag.textContent = tab.dataset.hud;
         deckDesc.textContent = tab.dataset.desc;
+      });
+    });
+
+    // Pre-warm all tabs' first video in browser cache after initial load
+    window.addEventListener("load", () => {
+      tabs.forEach((tab) => {
+        const raw = tab.dataset.videos || tab.dataset.video;
+        if (!raw || tab.classList.contains("active")) return;
+        const firstClip = raw.split(",")[0].trim();
+        if (firstClip) {
+          const link = document.createElement("link");
+          link.rel = "prefetch";
+          link.as = "video";
+          link.href = firstClip;
+          document.head.appendChild(link);
+        }
       });
     });
 
