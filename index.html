@@ -931,7 +931,7 @@
         <div class="deck">
           <div class="deck-tabs" role="tablist">
             <button class="deck-tab active" type="button" role="tab" aria-selected="true"
-              data-video="assets/drone-swarm.mp4"
+              data-video="assets/drone-swarm.mp4, assets/drone-swarm-close.mp4, assets/drone-swarm-default.mp4"
               data-poster="assets/drone-swarm.png"
               data-hud="SWARM_CTRL: ROS 2 + PX4"
               data-desc="Decentralized multi-UAV coordination and distributed SLAM in ROS 2 and Gazebo for autonomous exploration without a central ground station."
@@ -942,7 +942,7 @@
             </button>
 
             <button class="deck-tab" type="button" role="tab" aria-selected="false"
-              data-video="assets/hexapod-video.mp4"
+              data-video="assets/hexapod-video.mp4, assets/hexapod-obstacle.mp4, assets/hexapod-obstacles.mp4"
               data-poster="assets/hexapod-16-9.png"
               data-hud="GAIT_CONTROL: 18-DOF IK"
               data-desc="Custom 3D-printed 6-legged platform executing analytical inverse-kinematics tripod and wave gaits with 10 cm vertical step clearance."
@@ -953,7 +953,7 @@
             </button>
 
             <button class="deck-tab" type="button" role="tab" aria-selected="false"
-              data-video="assets/turtlebot-video.mp4"
+              data-video="assets/turtlebot-video.mp4, assets/turtlebot-hallway.mp4"
               data-poster="assets/turtlebot.png"
               data-hud="NAVIGATION: ROS 2 + LIDAR"
               data-desc="An autonomous navigation system for the TurtleBot robot to explore an unknown area while avoiding any obstacles and generate a 2D occupancy grid map."
@@ -968,9 +968,7 @@
             <div class="deck-media">
               <span class="deck-hud-tag" id="deckHudTag">SWARM_CTRL: ROS 2 + PX4</span>
               <img id="deckImg" src="" alt="Featured robotics project feed" style="display: none;">
-              <video id="deckVideo" autoplay loop muted playsinline poster="assets/drone-swarm.png">
-                <source src="assets/drone-swarm.mp4" type="video/mp4">
-              </video>
+              <video id="deckVideo" autoplay muted playsinline poster="assets/drone-swarm.png"></video>
             </div>
             <div class="deck-info">
               <p id="deckDesc">Decentralized multi-UAV coordination and distributed SLAM in ROS 2 and Gazebo for autonomous exploration without a central ground station.</p>
@@ -1898,16 +1896,37 @@
     const deckDesc = document.getElementById("deckDesc");
     const deckSpecBtn = document.getElementById("deckSpecBtn");
 
+    let activePlaylist = [];
+    let playlistIndex = 0;
+
+    function playDeckClip(index) {
+      if (!activePlaylist.length) return;
+      playlistIndex = index % activePlaylist.length;
+      deckVideo.src = activePlaylist[playlistIndex];
+      deckVideo.load();
+      deckVideo.play().catch(() => {});
+    }
+
+    // Automatically advance to the next clip (and loop back to clip 0 at the end)
+    deckVideo.addEventListener("ended", () => {
+      if (activePlaylist.length > 0) {
+        playDeckClip(playlistIndex + 1);
+      }
+    });
+
     function renderDeckMedia(tab) {
-      if (tab.dataset.video) {
+      const rawVideos = tab.dataset.videos || tab.dataset.video;
+
+      if (rawVideos) {
+        activePlaylist = rawVideos.split(",").map((s) => s.trim()).filter(Boolean);
         deckImg.style.display = "none";
         deckVideo.style.display = "block";
         if (tab.dataset.poster) deckVideo.poster = tab.dataset.poster;
-        deckVideo.src = tab.dataset.video;
-        deckVideo.load();
-        deckVideo.play().catch(() => {});
+        playDeckClip(0);
       } else if (tab.dataset.img) {
+        activePlaylist = [];
         deckVideo.pause();
+        deckVideo.removeAttribute("src");
         deckVideo.style.display = "none";
         deckImg.style.display = "block";
         deckImg.src = tab.dataset.img;
@@ -1930,15 +1949,9 @@
       });
     });
 
-    // Initialize first tab's media on page load
+    // Start initial tab media on page load
     const initialTab = document.querySelector(".deck-tab.active");
     if (initialTab) renderDeckMedia(initialTab);
-
-    /* =====================================================================
-       3. PROJECT ARCHIVE FILTER
-       ===================================================================== */
-    const filterBtns = document.querySelectorAll(".f-btn");
-    const cards = document.querySelectorAll(".bento-card");
 
     filterBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
