@@ -493,14 +493,6 @@
       object-fit: cover;
       display: block;
     }
-    .deck-media::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.22) 50%);
-      background-size: 100% 4px;
-      pointer-events: none;
-    }
     .deck-hud-tag {
       position: absolute;
       top: 14px;
@@ -524,7 +516,7 @@
       border-top: 1px solid var(--border);
       flex: 1;
     }
-    .deck-info p { margin: 0; color: var(--muted); max-width: 560px; font-size: 0.95rem; }
+    .deck-info p { margin: 0; color: var(--muted); max-width: 100%; font-size: 0.95rem; }
 
     /* Bento Grid for All Projects */
     .filter-group { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -618,7 +610,7 @@
       padding-top: 14px;
       border-top: 1px solid var(--border);
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.85rem;
     }
     .link-action {
       color: var(--cyan);
@@ -626,7 +618,7 @@
       border: 0;
       padding: 0;
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.85rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -636,29 +628,61 @@
 
     /* Experience Execution Logs */
     .log-list { display: grid; gap: 16px; }
+
     .log-entry {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 22px 24px;
       display: grid;
-      grid-template-columns: 180px 1fr;
+      grid-template-columns: 64px 1fr;
       gap: 20px;
       align-items: start;
       transition: border-color 0.2s;
     }
     .log-entry:hover { border-color: var(--border-bright); }
+
+    .org-logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border-bright);
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .org-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .log-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .log-entry h3 { margin: 0 0 4px; font-size: 1.12rem; }
+    .log-org { font-family: var(--font-mono); font-size: 0.8rem; color: var(--amber); margin: 0; }
+
     .log-time {
       font-family: var(--font-mono);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--cyan);
       padding: 4px 10px;
       background: var(--cyan-dim);
       border-radius: 4px;
-      display: inline-block;
+      white-space: nowrap;
     }
-    .log-entry h3 { margin: 0 0 4px; font-size: 1.12rem; }
-    .log-org { font-family: var(--font-mono); font-size: 0.8rem; color: var(--amber); margin-bottom: 10px; }
+
     .log-entry p { margin: 0; color: var(--muted); font-size: 0.95rem; }
 
     /* Skills Matrix */
@@ -767,51 +791,6 @@
     .term-body p { margin: 0; color: var(--muted); max-width: 520px; }
     .term-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
-    /* Architecture Modal */
-    dialog.arch-modal {
-      background: var(--bg-panel);
-      color: var(--text);
-      border: 1px solid var(--cyan);
-      border-radius: 8px;
-      padding: 0;
-      max-width: 620px;
-      width: calc(100% - 32px);
-      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.45);
-    }
-    dialog.arch-modal::backdrop {
-      background: rgba(3, 6, 9, 0.75);
-      backdrop-filter: blur(5px);
-    }
-    .modal-top {
-      padding: 18px 22px;
-      background: var(--bg-sub);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .modal-top h3 { margin: 4px 0 0; font-size: 1.15rem; }
-    .modal-x {
-      background: transparent;
-      border: 1px solid var(--border-bright);
-      color: var(--muted);
-      width: 32px;
-      height: 32px;
-      border-radius: 4px;
-      cursor: pointer;
-    }
-    .modal-x:hover { color: var(--cyan); border-color: var(--cyan); }
-    .modal-content { padding: 22px; }
-    .modal-content h4 {
-      margin: 14px 0 6px;
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--amber);
-      text-transform: uppercase;
-    }
-    .modal-content h4:first-child { margin-top: 0; }
-    .modal-content p { margin: 0; color: var(--muted); font-size: 0.94rem; }
-
     footer {
       padding: 28px 0 42px;
       border-top: 1px solid var(--border);
@@ -828,7 +807,8 @@
       .deck, .matrix-grid { grid-template-columns: 1fr; }
       .deck-tabs { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--border); }
       .deck-tab { min-width: 220px; border-bottom: 0; border-right: 1px solid var(--border); }
-      .log-entry { grid-template-columns: 1fr; gap: 10px; }
+      .log-entry { grid-template-columns: 52px 1fr; gap: 14px; }
+      .org-logo { width: 52px; height: 52px; }
       .hero-3d { height: 620px; }
       .hero-overlay { justify-content: flex-end; padding-bottom: 84px; }
     }
@@ -934,8 +914,7 @@
               data-video="assets/drone-swarm.mp4, assets/drone-swarm-close.mp4, assets/drone-swarm-default.mp4"
               data-poster="assets/drone-swarm.png"
               data-hud="SWARM_CTRL: ROS 2 + PX4"
-              data-desc="Decentralized multi-UAV coordination and distributed SLAM in ROS 2 and Gazebo for autonomous exploration without a central ground station."
-              data-modal="swarm">
+              data-desc="Decentralized multi-UAV coordination and distributed SLAM in ROS 2 and Gazebo for autonomous exploration without a central ground station.">
               <span class="tab-id">AERIAL SWARM</span>
               <strong>Drone Swarm Simulation</strong>
               <small>ROS 2 · PX4 · Gazebo · C++</small>
@@ -945,8 +924,7 @@
               data-video="assets/hexapod-video.mp4, assets/hexapod-obstacle.mp4, assets/hexapod-obstacles.mp4"
               data-poster="assets/hexapod-16-9.png"
               data-hud="GAIT_CONTROL: 18-DOF IK"
-              data-desc="Custom 3D-printed 6-legged platform executing analytical inverse-kinematics tripod and wave gaits with 10 cm vertical step clearance."
-              data-modal="hexapod">
+              data-desc="Custom 3D-printed 6-legged platform executing analytical inverse-kinematics tripod and wave gaits with 10 cm vertical step clearance.">
               <span class="tab-id">LEGGED ROBOT</span>
               <strong>Hexapod Robot</strong>
               <small>Kinematics · Hardware</small>
@@ -956,8 +934,7 @@
               data-video="assets/turtlebot-video.mp4, assets/turtlebot-hallway.mp4"
               data-poster="assets/turtlebot.png"
               data-hud="NAVIGATION: ROS 2 + LIDAR"
-              data-desc="An autonomous navigation system for the TurtleBot robot to explore an unknown area while avoiding any obstacles and generate a 2D occupancy grid map."
-              data-modal="aerial">
+              data-desc="An autonomous navigation system for the TurtleBot robot to explore an unknown area while avoiding any obstacles and generate a 2D occupancy grid map.">
               <span class="tab-id">GROUND ROBOT</span>
               <strong>Turtlebot Navigation</strong>
               <small>Localization · Mapping</small>
@@ -972,7 +949,6 @@
             </div>
             <div class="deck-info">
               <p id="deckDesc">Decentralized multi-UAV coordination and distributed SLAM in ROS 2 and Gazebo for autonomous exploration without a central ground station.</p>
-              <button class="btn-cyber" type="button" id="deckSpecBtn" data-modal="swarm">INSPECT ARCHITECTURE →</button>
             </div>
           </div>
         </div>
@@ -995,80 +971,68 @@
         <div class="bento-grid">
           <article class="bento-card" data-cat="ros">
             <div class="bento-media">
-              <video controls muted playsinline poster="assets/drone-swarm-cover.jpg">
-                <source src="assets/drone-swarm.mp4" type="video/mp4">
-              </video>
+              <img src="assets/trajectory-tracking.png" alt="Trajectory Tracking">
             </div>
             <div class="bento-body">
               <div class="bento-top">
                 <span>ROS 2 · PX4 · GAZEBO · C++</span>
                 <span>MULTI-UAV</span>
               </div>
-              <h3>Drone Swarm Simulation in Gazebo</h3>
-              <p>Developed a decentralized ROS 2 simulation stack for multi-drone localization, consensus/PSO coordination, and cooperative environment mapping.</p>
-              <div class="telemetry-readout">ARCH: Decentralized inter-agent state sharing</div>
+              <h3>Trajectory Tracking and Replication</h3>
+              <p>Dynamic object tracking with a depth camera and trajectory generation with RDP algorithm and B-spline interpolation which was further used for replication with a drone swarm.</p>
               <div class="bento-links">
-                <button class="link-action" type="button" data-modal="swarm">[+] SYSTEM ARCHITECTURE</button>
-                <a class="link-action" href="https://github.com/sohamsarpotdar2001" target="_blank" rel="noreferrer">SOURCE REPO ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="bento-card" data-cat="hardware">
-            <div class="bento-media">
-              <img src="assets/hexapod-16-9.png" alt="Hexapod robot CAD and hardware">
-            </div>
-            <div class="bento-body">
-              <div class="bento-top">
-                <span>MECHANICAL + KINEMATICS</span>
-                <span>18-DOF</span>
-              </div>
-              <h3>Design &amp; Fabrication of Hexapod Robot</h3>
-              <p>Designed and 3D-printed a multidirectional walker. Implemented tripod and wave gait generators with smooth trajectory interpolation.</p>
-              <div class="telemetry-readout">METRIC: Climbed vertical obstacles up to 10 cm</div>
-              <div class="bento-links">
-                <button class="link-action" type="button" data-modal="hexapod">[+] SYSTEM ARCHITECTURE</button>
-                <a class="link-action" href="https://github.com/sohamsarpotdar2001" target="_blank" rel="noreferrer">SOURCE REPO ↗</a>
+                <a class="link-action" href="https://github.com/sohamsarpotdar2001/Trajectory_tracking_and_replication" target="_blank" rel="noreferrer">SOURCE REPO ↗</a>
               </div>
             </div>
           </article>
 
           <article class="bento-card" data-cat="ros">
             <div class="bento-media">
-              <img src="assets/aerial-navigation.jpg" alt="Aerial-guided TurtleBot navigation">
+              <img src="assets/aerial-guided.jpg" alt="Aerial Guided Navigation">
             </div>
             <div class="bento-body">
               <div class="bento-top">
-                <span>HETEROGENEOUS TEAMING</span>
-                <span>AIR–GROUND</span>
+                <span>ROS 2 · PX4 · GAZEBO · C++</span>
+                <span>AIR-GROUND</span>
               </div>
-              <h3>Aerial-Guided TurtleBot Navigation</h3>
+              <h3>Aerial-Guided Turtlebot Navigation</h3>
               <p>An overhead quadcopter maps occluded terrain and generates a topological graph to guide a ground TurtleBot along optimal paths.</p>
-              <div class="telemetry-readout">STACK: Topological Mapping + ROS Navigation</div>
               <div class="bento-links">
-                <button class="link-action" type="button" data-modal="aerial">[+] SYSTEM ARCHITECTURE</button>
-                <a class="link-action" href="https://github.com/sohamsarpotdar2001" target="_blank" rel="noreferrer">SOURCE REPO ↗</a>
+                <a class="link-action" href="https://github.com/sohamsarpotdar2001/Aerial-guided-navigation" target="_blank" rel="noreferrer">SOURCE REPO ↗</a>
               </div>
             </div>
           </article>
 
           <article class="bento-card" data-cat="hardware">
             <div class="bento-media">
-              <video controls muted playsinline poster="assets/treadmill-cover.jpg">
-                <source src="assets/treadmill-control.mp4" type="video/mp4">
-              </video>
+              <img src="assets/treadmill-control.png" alt="Treadmill Control">
             </div>
             <div class="bento-body">
               <div class="bento-top">
-                <span>INDUS LAB · IIT BOMBAY</span>
-                <span>CLOSED-LOOP</span>
+                <span>PYTHON · RPI · PID</span>
+                <span>REVERSE ENGINEERING</span>
               </div>
               <h3>Closed-Loop Treadmill Speed Control</h3>
               <p>Engineered real-time Raspberry Pi motor-speed control using rotary-encoder feedback for biomechanical gait disturbance testing.</p>
-              <div class="telemetry-readout">ACCURACY: ±1.5 cm/s at 0.5 s step intervals</div>
               <div class="bento-links">
-                <button class="link-action" type="button" data-modal="treadmill">[+] SYSTEM ARCHITECTURE</button>
-                <span style="color:var(--muted);">IITB INTERNSHIP</span>
+                <a class="link-action" href="https://github.com/sohamsarpotdar2001/walking_pad_control" target="_blank" rel="noreferrer">SOURCE REPO ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card" data-cat="hardware">
+            <div class="bento-media">
+              <img src="assets/quadcopter.png" alt="Quadcopter Hardware">
+            </div>
+            <div class="bento-body">
+              <div class="bento-top">
+                <span>ELECTRONICS · DESIGN · PID</span>
+                <span>CLOSED-LOOP CONTROL</span>
+              </div>
+              <h3>Low-Cost Quadcopter: Design &amp; Fabrication</h3>
+              <p>Built a low-budget quadcopter from scratch using an ESP32, 3D-printed components, EMAX motors, and budget ESCs. Used eCalc for the design calculations and implemented PID control.</p>
+              <div class="bento-links">
+                <a class="link-action" href="https://github.com/sohamsarpotdar2001/budget-quadcopter" target="_blank" rel="noreferrer">SOURCE REPO ↗</a>
               </div>
             </div>
           </article>
@@ -1086,29 +1050,66 @@
 
         <div class="log-list">
           <article class="log-entry">
-            <div><span class="log-time">MAY – JUL 2024</span></div>
+            <div class="org-logo">
+              <img src="assets/iitb-logo.png" alt="IIT Bombay logo">
+            </div>
             <div>
-              <h3>Summer Research Intern</h3>
-              <div class="log-org">INDUS Lab, IIT Bombay · Raspberry Pi · Rotary Encoder</div>
+              <div class="log-top">
+                <div>
+                  <h3>Summer Research Intern</h3>
+                  <div class="log-org">INDUS Lab, IIT Bombay · Raspberry Pi · Rotary Encoder</div>
+                </div>
+                <span class="log-time">MAY – JUL 2024</span>
+              </div>
               <p>Developed closed-loop motor-speed control with encoder feedback, achieving 1.5 cm/s belt-speed accuracy and 0.5-second speed-variation intervals in hardware testing.</p>
             </div>
           </article>
 
           <article class="log-entry">
-            <div><span class="log-time">NOVEMBER 2023</span></div>
+            <div class="org-logo">
+              <img src="assets/ivlabs-logo.png" alt="IvLabs VNIT logo">
+            </div>
             <div>
-              <h3>ROS Workshop Instructor</h3>
-              <div class="log-org">BEL Academy of Excellence · Bharat Electronics Limited</div>
+              <div class="log-top">
+                <div>
+                  <h3>Hardware &amp; Autonomy Intern</h3>
+                  <div class="log-org">IvLabs, VNIT · Autonomous TurtleBot Navigation</div>
+                </div>
+                <span class="log-time">AUG – OCT 2022</span>
+              </div>
+              <p>Integrated LiDAR-based mapping and obstacle avoidance on turtlebot to explore an unknown indoor environment and generate a 2D occupancy grid.</p>
+            </div>
+          </article>
+
+          <article class="log-entry">
+            <div class="org-logo">
+              <img src="assets/bel-logo.png" alt="Bharat Electronics Limited logo">
+            </div>
+            <div>
+              <div class="log-top">
+                <div>
+                  <h3>ROS Workshop Instructor</h3>
+                  <div class="log-org">BEL Academy of Excellence · Bharat Electronics Limited</div>
+                </div>
+                <span class="log-time">NOVEMBER 2023</span>
+              </div>
               <p>Led a hands-on workshop on ROS fundamentals, sensor integration, and navigation-stack implementation using TurtleBot3 simulations.</p>
             </div>
           </article>
 
           <article class="log-entry">
-            <div><span class="log-time">AUG – OCT 2022</span></div>
+            <div class="org-logo">
+              <img src="assets/ieee-logo.png" alt="IEEE logo">
+            </div>
             <div>
-              <h3>Hardware &amp; Autonomy Intern</h3>
-              <div class="log-org">IvLabs, VNIT · Autonomous TurtleBot Navigation</div>
-              <p>Integrated LiDAR-based mapping and obstacle avoidance to explore an unknown indoor environment and generate a 2D occupancy grid.</p>
+              <div class="log-top">
+                <div>
+                  <h3>IEEE Workshop Organizer</h3>
+                  <div class="log-org">IEEE Student Branch · VNIT</div>
+                </div>
+                <span class="log-time">AUGUST 2023</span>
+              </div>
+              <p>Conducted a hands-on workshop on Python fundamentals and 3D CAD with Fusion 360 for students of VNIT Nagpur.</p>
             </div>
           </article>
         </div>
@@ -1132,7 +1133,7 @@
               <div class="chip-row">
                 <span class="chip">ROS 2</span><span class="chip">PX4 / uXRCE-DDS</span>
                 <span class="chip">Gazebo</span><span class="chip">LiDAR</span>
-                <span class="chip">IMU</span><span class="chip">Depth Camera</span>
+                <span class="chip">Rotary Encoder</span><span class="chip">Depth Camera</span>
               </div>
             </div>
 
@@ -1141,7 +1142,7 @@
               <div class="chip-row">
                 <span class="chip">C++</span><span class="chip">Python</span>
                 <span class="chip">MATLAB</span><span class="chip">Raspberry Pi</span>
-                <span class="chip">ESP32</span><span class="chip">Arduino</span><span class="chip">Git</span>
+                <span class="chip">ESP32</span><span class="chip">Arduino</span>
               </div>
             </div>
 
@@ -1149,7 +1150,7 @@
               <span class="tier-label">CAD &amp; DIGITAL FABRICATION</span>
               <div class="chip-row">
                 <span class="chip">SolidWorks</span><span class="chip">Fusion 360</span>
-                <span class="chip">3D Printing</span><span class="chip">CNC Milling</span>
+                <span class="chip">3D Printing</span>
               </div>
             </div>
           </div>
@@ -1218,18 +1219,6 @@
       </footer>
     </div>
   </main>
-
-  <!-- System Architecture Modal -->
-  <dialog class="arch-modal" id="archModal">
-    <div class="modal-top">
-      <div>
-        <div class="sec-kicker" id="mKicker">SYSTEM SPEC</div>
-        <h3 id="mTitle">Title</h3>
-      </div>
-      <button class="modal-x" type="button" id="mClose" aria-label="Close">✕</button>
-    </div>
-    <div class="modal-content" id="mBody"></div>
-  </dialog>
 
   <script>
     /* =====================================================================
@@ -1894,7 +1883,6 @@
     const deckVideo = document.getElementById("deckVideo");
     const deckHudTag = document.getElementById("deckHudTag");
     const deckDesc = document.getElementById("deckDesc");
-    const deckSpecBtn = document.getElementById("deckSpecBtn");
 
     let activePlaylist = [];
     let playlistIndex = 0;
@@ -1945,7 +1933,6 @@
         renderDeckMedia(tab);
         deckHudTag.textContent = tab.dataset.hud;
         deckDesc.textContent = tab.dataset.desc;
-        deckSpecBtn.dataset.modal = tab.dataset.modal;
       });
     });
 
@@ -1963,59 +1950,6 @@
         });
       });
     });
-
-    /* =====================================================================
-       4. SYSTEM ARCHITECTURE MODAL
-       ===================================================================== */
-    const specs = {
-      swarm: {
-        kicker: "SYS_01 // MULTI-AGENT ROS 2 & PX4",
-        title: "Decentralized Drone Swarm Simulation",
-        challenge: "Centralized swarm architectures create single points of failure and communication bottlenecks across multi-UAV teams.",
-        system: "Built isolated, namespaced ROS 2 C++ nodes interfacing with PX4 via uXRCE-DDS in Gazebo, supporting consensus, rigid formation, and PSO coordination in NED coordinates.",
-        result: "Validated collision-free multi-UAV waypoint convergence and decentralized map exploration without a central ground coordinator."
-      },
-      hexapod: {
-        kicker: "SYS_02 // LEGGED ROBOTICS",
-        title: "Design & Fabrication of Hexapod Robot",
-        challenge: "Wheeled mobile platforms fail on discontinuous terrain and high vertical step obstacles.",
-        system: "Designed an 18-DOF (3-DOF per leg) chassis in SolidWorks and fabricated lightweight structural links via 3D printing. Derived analytical inverse kinematics for coxa, femur, and tibia joint angles.",
-        result: "Implemented smooth tripod and wave gait state machines capable of climbing vertical obstacles up to 10 cm."
-      },
-      aerial: {
-        kicker: "SYS_03 // HETEROGENEOUS TEAMING",
-        title: "Aerial-Guided TurtleBot Navigation",
-        challenge: "Ground robots suffer from limited sensor range and local dead-ends in cluttered environments.",
-        system: "Paired an overhead quadcopter perception node with a ground TurtleBot. The UAV builds a topological graph of traversable space and streams high-level waypoints to the ground rover.",
-        result: "Eliminated dead-end navigation traps and reduced overall ground path length."
-      },
-      treadmill: {
-        kicker: "IIT BOMBAY // EMBEDDED CONTROL",
-        title: "Closed-Loop Treadmill Speed Control",
-        challenge: "Open-loop motor drives experience speed droop under dynamic subject foot-strike loads.",
-        system: "Interfaced a quadrature rotary encoder with a Raspberry Pi running a real-time discrete PID controller driving the motor power stage.",
-        result: "Achieved ±1.5 cm/s belt-speed accuracy with deterministic 0.5-second velocity step transitions."
-      }
-    };
-
-    const modal = document.getElementById("archModal");
-    document.querySelectorAll("#deckSpecBtn, .bento-card [data-modal]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const d = specs[btn.dataset.modal];
-        if (!d) return;
-        document.getElementById("mKicker").textContent = d.kicker;
-        document.getElementById("mTitle").textContent = d.title;
-        document.getElementById("mBody").innerHTML = `
-          <h4>01 // Problem Statement</h4><p>${d.challenge}</p>
-          <h4>02 // System Architecture</h4><p>${d.system}</p>
-          <h4>03 // Experimental Outcome</h4><p>${d.result}</p>
-        `;
-        modal.showModal();
-      });
-    });
-
-    document.getElementById("mClose").addEventListener("click", () => modal.close());
-    modal.addEventListener("click", (e) => { if (e.target === modal) modal.close(); });
 
     /* =====================================================================
        5. ONE-CLICK EMAIL COPY
